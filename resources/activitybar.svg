@@ -1,9 +1,9 @@
-<!-- Logo Ian Modding (uma cor só): o VS Code pinta conforme o tema. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="264 270 740 740">
-  <path fill="#C5C5C5" d="M297 405H401V505H297Z"/>
-  <path fill="#C5C5C5" d="M305 562H401V792H437V875H278V792H305Z"/>
-  <path fill="#C5C5C5" d="M468 405H562L712 562L884 405H990V768L905 692V560L920 505L712 684L535 545V585H515V540L470 495H468Z"/>
-  <path fill="#C5C5C5" d="M468 588H520L712 742L822 640L845 655V742L740 848H680L548 718H468Z"/>
-  <path fill="#C5C5C5" d="M468 762H518L572 800V875H468Z"/>
-  <path fill="#C5C5C5" d="M884 722L990 818V875H906L884 853Z"/>
+<!-- Símbolo oficial Ian Modding (versão chapada, uma cor). O VS Code pinta conforme o tema. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 -127.5 724 724">
+  <path fill="#C5C5C5" d="M30 0 L135 0 L135 105 L30 105 Z"/>
+  <path fill="#C5C5C5" d="M30 155 L135 155 L135 385 L165 385 L165 469 L0 469 L0 385 L30 385 Z"/>
+  <path fill="#C5C5C5" d="M201 0 L306 0 L462.5 156.5 L619 0 L724 0 L724 350 L619 245 L619 136 L462.5 292.5 L306 136 L306 245 L201 350 Z"/>
+  <path fill="#C5C5C5" d="M350 236 L462.5 348.5 L575 236 L575 360 L490 445 L435 445 L350 360 Z"/>
+  <path fill="#C5C5C5" d="M201 406 L306 301 L306 469 L201 469 Z"/>
+  <path fill="#C5C5C5" d="M619 301 L724 406 L724 469 L619 469 Z"/>
 </svg>
