@@ -1,0 +1,39 @@
+{
+  "name": "ian-modding",
+  "displayName": "Ian Modding",
+  "description": "Tema e ferramentas oficiais do Ian Modding para o VS Code.",
+  "version": "0.0.1",
+  "publisher": "ianmodding",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "green",
+    "ian modding"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Ian Modding Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ian-modding-dark-color-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ianModding.copyBrandColor",
+        "title": "Copiar cor da marca",
+        "category": "Ian Modding"
+      }
+    ]
+  }
+}
