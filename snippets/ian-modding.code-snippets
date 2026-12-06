@@ -1,0 +1,108 @@
+{
+  // Snippets do Ian Modding. Digite o prefixo (ex.: "imheader") e aperte Tab.
+
+  "Cabeçalho Ian Modding (//)": {
+    "scope": "javascript,javascriptreact,typescript,typescriptreact,java,kotlin,csharp,c,cpp,go,rust,swift,dart,scss,jsonc",
+    "prefix": "imheader",
+    "body": [
+      "// ==========================================",
+      "//  ${1:Nome do mod}",
+      "//  Feito por Ian Modding",
+      "//  ${2:Descrição}",
+      "//  Data: $CURRENT_DATE/$CURRENT_MONTH/$CURRENT_YEAR",
+      "// ==========================================",
+      "$0"
+    ],
+    "description": "Cabeçalho com a marca Ian Modding"
+  },
+  "Cabeçalho Ian Modding (--)": {
+    "scope": "lua,luau,sql",
+    "prefix": "imheader",
+    "body": [
+      "-- ==========================================",
+      "--  ${1:Nome do mod}",
+      "--  Feito por Ian Modding",
+      "--  ${2:Descrição}",
+      "--  Data: $CURRENT_DATE/$CURRENT_MONTH/$CURRENT_YEAR",
+      "-- ==========================================",
+      "$0"
+    ],
+    "description": "Cabeçalho com a marca Ian Modding"
+  },
+  "Cabeçalho Ian Modding (#)": {
+    "scope": "python,shellscript,powershell,yaml,toml,ini,properties,ruby",
+    "prefix": "imheader",
+    "body": [
+      "# ==========================================",
+      "#  ${1:Nome do mod}",
+      "#  Feito por Ian Modding",
+      "#  ${2:Descrição}",
+      "#  Data: $CURRENT_DATE/$CURRENT_MONTH/$CURRENT_YEAR",
+      "# ==========================================",
+      "$0"
+    ],
+    "description": "Cabeçalho com a marca Ian Modding"
+  },
+  "Cabeçalho Ian Modding (HTML/XML)": {
+    "scope": "html,xml,markdown",
+    "prefix": "imheader",
+    "body": [
+      "<!--",
+      "  ${1:Nome do mod}",
+      "  Feito por Ian Modding",
+      "  ${2:Descrição}",
+      "  Data: $CURRENT_DATE/$CURRENT_MONTH/$CURRENT_YEAR",
+      "-->",
+      "$0"
+    ],
+    "description": "Cabeçalho com a marca Ian Modding"
+  },
+  "Cabeçalho Ian Modding (CSS)": {
+    "scope": "css",
+    "prefix": "imheader",
+    "body": [
+      "/* ==========================================",
+      "   ${1:Nome do mod}",
+      "   Feito por Ian Modding",
+      "   ${2:Descrição}",
+      "   Data: $CURRENT_DATE/$CURRENT_MONTH/$CURRENT_YEAR",
+      "   ========================================== */",
+      "$0"
+    ],
+    "description": "Cabeçalho com a marca Ian Modding"
+  },
+
+  "TODO Ian Modding": {
+    "prefix": "imtodo",
+    "body": ["$LINE_COMMENT TODO(ian): ${1:o que falta fazer}"],
+    "description": "Comentário TODO marcado"
+  },
+  "FIXME Ian Modding": {
+    "prefix": "imfix",
+    "body": ["$LINE_COMMENT FIXME(ian): ${1:o que precisa consertar}"],
+    "description": "Comentário FIXME marcado"
+  },
+  "Seção Ian Modding": {
+    "prefix": "imsection",
+    "body": [
+      "$LINE_COMMENT ---------- ${1:Seção} ----------",
+      "$0"
+    ],
+    "description": "Divisor de seção no código"
+  },
+  "Cores da marca (CSS)": {
+    "scope": "css,scss",
+    "prefix": "imcolors",
+    "body": [
+      ":root {",
+      "  --im-verde: #B8F900;",
+      "  --im-verde-escuro: #6F9A00;",
+      "  --im-verde-medio: #7FA800;",
+      "  --im-cinza: #8E958B;",
+      "  --im-preto: #10140E;",
+      "}",
+      "$0"
+    ],
+    "description": "Variáveis CSS com a paleta Ian Modding"
+  }
+}

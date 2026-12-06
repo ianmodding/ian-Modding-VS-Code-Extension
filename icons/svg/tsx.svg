@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <path d="M6 3h14l7 7v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#7FB8D8"/>
+  <path d="M20 3v6a1 1 0 0 0 1 1h6z" fill="#10140E" fill-opacity=".3"/>
+  <text x="16" y="25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="9" fill="#10140E">TSX</text>
+</svg>

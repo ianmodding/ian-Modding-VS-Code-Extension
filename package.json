@@ -1,7 +1,7 @@
 {
   "name": "ian-modding",
   "displayName": "Ian Modding",
-  "description": "Tema e ferramentas oficiais do Ian Modding para o VS Code.",
+  "description": "Temas, ícones, snippets e ferramentas oficiais do Ian Modding para o VS Code.",
   "version": "0.0.1",
   "publisher": "ianmodding",
   "license": "MIT",
@@ -10,30 +10,123 @@
   },
   "categories": [
     "Themes",
+    "Snippets",
     "Other"
   ],
   "keywords": [
     "theme",
     "dark",
+    "light",
     "green",
+    "icons",
     "ian modding"
   ],
-  "main": "./extension.js",
-  "activationEvents": [],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "icons": "node scripts/build-icons.js",
+    "package": "npx @vscode/vsce package"
+  },
   "contributes": {
     "themes": [
       {
         "label": "Ian Modding Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/ian-modding-dark-color-theme.json"
+      },
+      {
+        "label": "Ian Modding Light",
+        "uiTheme": "vs",
+        "path": "./themes/ian-modding-light-color-theme.json"
       }
     ],
+    "iconThemes": [
+      {
+        "id": "ian-modding-icons",
+        "label": "Ian Modding Icons",
+        "path": "./icons/ian-modding-icon-theme.json"
+      }
+    ],
+    "snippets": [
+      {
+        "path": "./snippets/ian-modding.code-snippets"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ianModding",
+          "title": "Ian Modding",
+          "icon": "resources/activitybar.svg"
+        }
+      ]
+    },
+    "views": {
+      "ianModding": [
+        {
+          "id": "ianModding.panel",
+          "name": "Ian Modding"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "ianModding.copyBrandColor",
         "title": "Copiar cor da marca",
+        "category": "Ian Modding",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "ianModding.selectTheme",
+        "title": "Trocar tema",
+        "category": "Ian Modding",
+        "icon": "$(color-mode)"
+      },
+      {
+        "command": "ianModding.openMenu",
+        "title": "Abrir menu",
+        "category": "Ian Modding"
+      },
+      {
+        "command": "ianModding.copyColor",
+        "title": "Copiar cor",
+        "category": "Ian Modding"
+      },
+      {
+        "command": "ianModding.openLink",
+        "title": "Abrir link",
         "category": "Ian Modding"
       }
-    ]
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "ianModding.copyColor", "when": "false" },
+        { "command": "ianModding.openLink", "when": "false" }
+      ],
+      "view/title": [
+        {
+          "command": "ianModding.copyBrandColor",
+          "when": "view == ianModding.panel",
+          "group": "navigation"
+        },
+        {
+          "command": "ianModding.selectTheme",
+          "when": "view == ianModding.panel",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Ian Modding",
+      "properties": {
+        "ianModding.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar o botão Ian Modding na barra de status."
+        }
+      }
+    }
   }
 }

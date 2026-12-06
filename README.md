@@ -1,11 +1,17 @@
 # Ian Modding — VS Code Extension
 
-Tema e ferramentas oficiais do Ian Modding.
+Temas, ícones, snippets e ferramentas oficiais do Ian Modding.
 
 ## O que vem nela
 
-- **Tema Ian Modding Dark**: fundo `#10140E` com o verde da marca `#B8F900`.
-- **Comando "Ian Modding: Copiar cor da marca"**: copia qualquer cor da paleta oficial.
+| Recurso | Como usar |
+|---|---|
+| **Tema Ian Modding Dark** | `Ctrl+K Ctrl+T` → Ian Modding Dark |
+| **Tema Ian Modding Light** | `Ctrl+K Ctrl+T` → Ian Modding Light |
+| **Ícones Ian Modding** | `Ctrl+Shift+P` → "File Icon Theme" → Ian Modding Icons |
+| **Snippets** | `imheader`, `imtodo`, `imfix`, `imsection`, `imcolors` + Tab |
+| **Painel lateral** | Ícone "IM" na barra da esquerda: links, paleta e atalhos |
+| **Barra de status** | Botão "Ian Modding" no canto inferior direito |
 
 ## Paleta
 
@@ -17,14 +23,21 @@ Tema e ferramentas oficiais do Ian Modding.
 | Cinza        | `#8E958B` |
 | Preto        | `#10140E` |
 
-## Testar localmente
+## Estrutura
 
-1. Abra esta pasta no VS Code.
-2. Aperte **F5**. Abre uma nova janela com a extensão carregada.
-3. Na nova janela: `Ctrl+K Ctrl+T` e escolha **Ian Modding Dark**.
-
-## Gerar o .vsix
-
-```bash
-npx @vscode/vsce package
 ```
+src/extension.js     ponto de entrada: registra tudo
+src/brand.js         paleta e links (edite seus links aqui)
+src/panel.js         painel lateral
+src/statusBar.js     botão da barra de status
+themes/              temas de cor
+icons/               tema de ícones (gerado por scripts/build-icons.js)
+snippets/            snippets
+resources/           ícone da barra lateral
+```
+
+## Desenvolvimento
+
+- **Testar:** abra a pasta no VS Code e aperte **F5**.
+- **Regerar ícones:** `npm run icons`
+- **Gerar o .vsix:** `npm run package`

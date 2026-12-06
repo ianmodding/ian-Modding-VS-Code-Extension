@@ -1,0 +1,5 @@
+<!-- Ícone provisório (monograma "IM") da barra lateral. Troque pelo seu logo em SVG de uma cor só. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path fill="#C5C5C5" d="M3 5h3v14H3z"/>
+  <path fill="#C5C5C5" d="M8 19V5h3l2.5 5L16 5h3v14h-3v-8.5l-2.5 5-2.5-5V19z"/>
+</svg>

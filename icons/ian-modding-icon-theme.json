@@ -1,0 +1,184 @@
+{
+  "iconDefinitions": {
+    "_file": {
+      "iconPath": "./svg/file.svg"
+    },
+    "_folder": {
+      "iconPath": "./svg/folder.svg"
+    },
+    "_folder_open": {
+      "iconPath": "./svg/folder_open.svg"
+    },
+    "_js": {
+      "iconPath": "./svg/js.svg"
+    },
+    "_jsx": {
+      "iconPath": "./svg/jsx.svg"
+    },
+    "_ts": {
+      "iconPath": "./svg/ts.svg"
+    },
+    "_tsx": {
+      "iconPath": "./svg/tsx.svg"
+    },
+    "_json": {
+      "iconPath": "./svg/json.svg"
+    },
+    "_md": {
+      "iconPath": "./svg/md.svg"
+    },
+    "_html": {
+      "iconPath": "./svg/html.svg"
+    },
+    "_css": {
+      "iconPath": "./svg/css.svg"
+    },
+    "_scss": {
+      "iconPath": "./svg/scss.svg"
+    },
+    "_py": {
+      "iconPath": "./svg/py.svg"
+    },
+    "_lua": {
+      "iconPath": "./svg/lua.svg"
+    },
+    "_java": {
+      "iconPath": "./svg/java.svg"
+    },
+    "_kt": {
+      "iconPath": "./svg/kt.svg"
+    },
+    "_cs": {
+      "iconPath": "./svg/cs.svg"
+    },
+    "_cpp": {
+      "iconPath": "./svg/cpp.svg"
+    },
+    "_c": {
+      "iconPath": "./svg/c.svg"
+    },
+    "_shell": {
+      "iconPath": "./svg/shell.svg"
+    },
+    "_yaml": {
+      "iconPath": "./svg/yaml.svg"
+    },
+    "_xml": {
+      "iconPath": "./svg/xml.svg"
+    },
+    "_config": {
+      "iconPath": "./svg/config.svg"
+    },
+    "_txt": {
+      "iconPath": "./svg/txt.svg"
+    },
+    "_image": {
+      "iconPath": "./svg/image.svg"
+    },
+    "_archive": {
+      "iconPath": "./svg/archive.svg"
+    },
+    "_git": {
+      "iconPath": "./svg/git.svg"
+    },
+    "_npm": {
+      "iconPath": "./svg/npm.svg"
+    },
+    "_readme": {
+      "iconPath": "./svg/readme.svg"
+    },
+    "_license": {
+      "iconPath": "./svg/license.svg"
+    }
+  },
+  "file": "_file",
+  "folder": "_folder",
+  "folderExpanded": "_folder_open",
+  "rootFolder": "_folder",
+  "rootFolderExpanded": "_folder_open",
+  "fileExtensions": {
+    "js": "_js",
+    "mjs": "_js",
+    "cjs": "_js",
+    "jsx": "_jsx",
+    "ts": "_ts",
+    "mts": "_ts",
+    "cts": "_ts",
+    "tsx": "_tsx",
+    "json": "_json",
+    "jsonc": "_json",
+    "json5": "_json",
+    "md": "_md",
+    "mdx": "_md",
+    "html": "_html",
+    "htm": "_html",
+    "css": "_css",
+    "scss": "_scss",
+    "sass": "_scss",
+    "py": "_py",
+    "pyw": "_py",
+    "lua": "_lua",
+    "luau": "_lua",
+    "java": "_java",
+    "class": "_java",
+    "kt": "_kt",
+    "kts": "_kt",
+    "cs": "_cs",
+    "csx": "_cs",
+    "cpp": "_cpp",
+    "cc": "_cpp",
+    "cxx": "_cpp",
+    "hpp": "_cpp",
+    "hh": "_cpp",
+    "c": "_c",
+    "h": "_c",
+    "sh": "_shell",
+    "bash": "_shell",
+    "zsh": "_shell",
+    "ps1": "_shell",
+    "bat": "_shell",
+    "cmd": "_shell",
+    "yml": "_yaml",
+    "yaml": "_yaml",
+    "xml": "_xml",
+    "ini": "_config",
+    "cfg": "_config",
+    "conf": "_config",
+    "toml": "_config",
+    "properties": "_config",
+    "env": "_config",
+    "txt": "_txt",
+    "log": "_txt",
+    "png": "_image",
+    "jpg": "_image",
+    "jpeg": "_image",
+    "gif": "_image",
+    "webp": "_image",
+    "ico": "_image",
+    "bmp": "_image",
+    "svg": "_image",
+    "dds": "_image",
+    "tga": "_image",
+    "zip": "_archive",
+    "rar": "_archive",
+    "7z": "_archive",
+    "tar": "_archive",
+    "gz": "_archive",
+    "jar": "_archive",
+    "vsix": "_archive"
+  },
+  "fileNames": {
+    ".gitignore": "_git",
+    ".gitattributes": "_git",
+    ".gitmodules": "_git",
+    "package.json": "_npm",
+    "package-lock.json": "_npm",
+    "readme.md": "_readme",
+    "readme.txt": "_readme",
+    "readme": "_readme",
+    "license": "_license",
+    "license.md": "_license",
+    "license.txt": "_license"
+  },
+  "hidesExplorerArrows": false
+}
