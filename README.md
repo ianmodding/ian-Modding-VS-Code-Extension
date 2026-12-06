@@ -33,7 +33,7 @@ src/statusBar.js     botão da barra de status
 themes/              temas de cor
 icons/               tema de ícones (gerado por scripts/build-icons.js)
 snippets/            snippets
-resources/           ícone da barra lateral
+resources/           logo: activitybar.svg (barra lateral), logo.svg (vetor verde), icon.png (ícone da extensão)
 ```
 
 ## Desenvolvimento

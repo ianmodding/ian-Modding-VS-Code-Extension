@@ -1,5 +1,9 @@
-<!-- Ícone provisório (monograma "IM") da barra lateral. Troque pelo seu logo em SVG de uma cor só. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-  <path fill="#C5C5C5" d="M3 5h3v14H3z"/>
-  <path fill="#C5C5C5" d="M8 19V5h3l2.5 5L16 5h3v14h-3v-8.5l-2.5 5-2.5-5V19z"/>
+<!-- Logo Ian Modding (uma cor só): o VS Code pinta conforme o tema. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="264 270 740 740">
+  <path fill="#C5C5C5" d="M297 405H401V505H297Z"/>
+  <path fill="#C5C5C5" d="M305 562H401V792H437V875H278V792H305Z"/>
+  <path fill="#C5C5C5" d="M468 405H562L712 562L884 405H990V768L905 692V560L920 505L712 684L535 545V585H515V540L470 495H468Z"/>
+  <path fill="#C5C5C5" d="M468 588H520L712 742L822 640L845 655V742L740 848H680L548 718H468Z"/>
+  <path fill="#C5C5C5" d="M468 762H518L572 800V875H468Z"/>
+  <path fill="#C5C5C5" d="M884 722L990 818V875H906L884 853Z"/>
 </svg>

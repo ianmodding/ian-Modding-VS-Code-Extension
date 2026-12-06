@@ -5,6 +5,11 @@
   "version": "0.0.1",
   "publisher": "ianmodding",
   "license": "MIT",
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#10140E",
+    "theme": "dark"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
