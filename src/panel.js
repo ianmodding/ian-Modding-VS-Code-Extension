@@ -27,6 +27,7 @@ class IanModdingTreeProvider {
         );
       case 'actions':
         return [
+          leaf('Novo mod FS', 'new-folder', { command: 'ianModding.newFsMod', title: 'Novo mod FS' }),
           leaf('Trocar tema', 'color-mode', { command: 'ianModding.selectTheme', title: 'Trocar tema' }),
           leaf('Usar ícones Ian Modding', 'file-media', {
             command: 'workbench.action.selectIconTheme',

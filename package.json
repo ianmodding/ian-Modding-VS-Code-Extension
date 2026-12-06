@@ -24,7 +24,10 @@
     "light",
     "green",
     "icons",
-    "ian modding"
+    "ian modding",
+    "farming simulator",
+    "fs25",
+    "modding"
   ],
   "main": "./src/extension.js",
   "activationEvents": [
@@ -57,6 +60,9 @@
     "snippets": [
       {
         "path": "./snippets/ian-modding.code-snippets"
+      },
+      {
+        "path": "./snippets/fs-modding.code-snippets"
       }
     ],
     "viewsContainers": {
@@ -64,7 +70,7 @@
         {
           "id": "ianModding",
           "title": "Ian Modding",
-          "icon": "resources/activitybar.svg"
+          "icon": "resources/im-symbol-activitybar.svg"
         }
       ]
     },
@@ -77,6 +83,12 @@
       ]
     },
     "commands": [
+      {
+        "command": "ianModding.newFsMod",
+        "title": "Novo mod FS",
+        "category": "Ian Modding",
+        "icon": "$(new-folder)"
+      },
       {
         "command": "ianModding.copyBrandColor",
         "title": "Copiar cor da marca",
@@ -107,10 +119,21 @@
     ],
     "menus": {
       "commandPalette": [
-        { "command": "ianModding.copyColor", "when": "false" },
-        { "command": "ianModding.openLink", "when": "false" }
+        {
+          "command": "ianModding.copyColor",
+          "when": "false"
+        },
+        {
+          "command": "ianModding.openLink",
+          "when": "false"
+        }
       ],
       "view/title": [
+        {
+          "command": "ianModding.newFsMod",
+          "when": "view == ianModding.panel",
+          "group": "navigation"
+        },
         {
           "command": "ianModding.copyBrandColor",
           "when": "view == ianModding.panel",
@@ -121,6 +144,13 @@
           "when": "view == ianModding.panel",
           "group": "navigation"
         }
+      ],
+      "explorer/context": [
+        {
+          "command": "ianModding.newFsMod",
+          "when": "explorerResourceIsFolder",
+          "group": "ianModding@1"
+        }
       ]
     },
     "configuration": {
@@ -130,6 +160,21 @@
           "type": "boolean",
           "default": true,
           "description": "Mostrar o botão Ian Modding na barra de status."
+        },
+        "ianModding.fs.author": {
+          "type": "string",
+          "default": "ian",
+          "description": "Autor padrão nos mods novos."
+        },
+        "ianModding.fs.descVersion": {
+          "type": "number",
+          "default": 111,
+          "description": "descVersion usado no modDesc.xml dos mods novos."
+        },
+        "ianModding.fs.folderPrefix": {
+          "type": "string",
+          "default": "FS25_",
+          "description": "Prefixo da pasta dos mods novos."
         }
       }
     }

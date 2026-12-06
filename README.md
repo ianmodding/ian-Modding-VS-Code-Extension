@@ -11,7 +11,26 @@ Temas, ícones, snippets e ferramentas oficiais do Ian Modding.
 | **Ícones Ian Modding** | `Ctrl+Shift+P` → "File Icon Theme" → Ian Modding Icons |
 | **Snippets** | `imheader`, `imtodo`, `imfix`, `imsection`, `imcolors` + Tab |
 | **Painel lateral** | Ícone "IM" na barra da esquerda: links, paleta e atalhos |
+| **Novo mod FS** | `Ctrl+Shift+P` → "Ian Modding: Novo mod FS", ou botão direito numa pasta |
+| **Snippets de FS (XML)** | `fsmoddesc`, `fsplaceable`, `fsname`, `fsdesc`, `fsanimated`, `fslights`… + Tab |
 | **Barra de status** | Botão "Ian Modding" no canto inferior direito |
+
+## Snippets de Farming Simulator
+
+| Prefixo | O que gera |
+|---|---|
+| `fsmoddesc` | modDesc.xml completo (en/de/fr/br) |
+| `fsplaceable` | Esqueleto de placeable |
+| `fsstoreitem` | Linha de storeItem |
+| `fsname` / `fsdesc` | Nome e descrição em 4 idiomas |
+| `fsindoor` | indoorAreas |
+| `fstipocclusion` | tipOcclusionUpdateAreas + ai/updateAreas |
+| `fsanimated` / `fsanimatedrot` | Portão de correr / porta girando |
+| `fslights` / `fslight` | Bloco de luzes / uma luz |
+| `fsdynpart` | dynamicallyLoadedPart |
+| `fsmap` / `fsarea` | i3dMapping / 3 mappings de uma área |
+
+Configurações (`ianModding.fs.*`): autor padrão, `descVersion` e prefixo da pasta (`FS25_`).
 
 ## Paleta
 
@@ -30,10 +49,11 @@ src/extension.js     ponto de entrada: registra tudo
 src/brand.js         paleta e links (edite seus links aqui)
 src/panel.js         painel lateral
 src/statusBar.js     botão da barra de status
+src/fsNewMod.js      comando Novo mod FS
 themes/              temas de cor
 icons/               tema de ícones (gerado por scripts/build-icons.js)
 snippets/            snippets
-resources/           logo oficial: activitybar.svg (barra lateral), logo-color.svg, logo-lime.svg, icon.png (ícone da extensão)
+resources/           logo oficial: im-symbol-activitybar.svg (barra lateral), logo-color.svg, logo-lime.svg, icon.png (ícone da extensão)
 ```
 
 ## Desenvolvimento

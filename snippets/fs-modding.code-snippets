@@ -1,0 +1,288 @@
+{
+  // Snippets de Farming Simulator (XML). Digite o prefixo e aperte Tab.
+  // Tab pula para o próximo campo; os campos com opções mostram uma lista.
+
+  "FS: modDesc completo": {
+    "scope": "xml",
+    "prefix": "fsmoddesc",
+    "body": [
+      "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"no\" ?>",
+      "<modDesc descVersion=\"${1:111}\">",
+      "    <author>${2:ian}</author>",
+      "    <version>${3:1.0.0.0}</version>",
+      "",
+      "    <title>",
+      "        <en>${4:Mod Name}</en>",
+      "        <de>${5:$4}</de>",
+      "        <fr>${6:$4}</fr>",
+      "        <br>${7:$4}</br>",
+      "    </title>",
+      "",
+      "    <description>",
+      "        <en><![CDATA[${8:Description}]]></en>",
+      "        <de><![CDATA[${9:$8}]]></de>",
+      "        <fr><![CDATA[${10:$8}]]></fr>",
+      "        <br><![CDATA[${11:$8}]]></br>",
+      "    </description>",
+      "",
+      "    <iconFilename>${12:icon_${4/\\s//g}}.dds</iconFilename>",
+      "",
+      "    <multiplayer supported=\"${13|true,false|}\"/>",
+      "",
+      "    <storeItems>",
+      "        <storeItem xmlFilename=\"XML/${14:${4/\\s//g}}.xml\"/>",
+      "    </storeItems>",
+      "</modDesc>",
+      "$0"
+    ],
+    "description": "modDesc.xml completo (título e descrição em en/de/fr/br)"
+  },
+
+  "FS: placeable simples": {
+    "scope": "xml",
+    "prefix": "fsplaceable",
+    "body": [
+      "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"no\" ?>",
+      "<placeable type=\"${1|simplePlaceable,objectStorage,silo,husbandryAnimals,productionPoint|}\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"../../../../shared/xml/schema/placeable.xsd\">",
+      "    <storeData>",
+      "        <name>",
+      "            <en>${2:Item Name}</en>",
+      "            <de>${3:$2}</de>",
+      "            <fr>${4:$2}</fr>",
+      "            <br>${5:$2}</br>",
+      "        </name>",
+      "        <image>Store/store_${6:${2/\\s//g}}.dds</image>",
+      "        <price>${7:25000}</price>",
+      "        <dailyUpkeep>${8:60}</dailyUpkeep>",
+      "        <lifetime>1000</lifetime>",
+      "        <rotation>0</rotation>",
+      "        <brand>${9:None}</brand>",
+      "        <species>PLACEABLE</species>",
+      "        <category>${10|sheds,storages,silos,animalpens,productionPoints,placeableMisc|}</category>",
+      "        <brush>",
+      "            <type>placeable</type>",
+      "            <category>${11:buildings}</category>",
+      "            <tab>${12:$10}</tab>",
+      "        </brush>",
+      "        <storeIconRendering>",
+      "            <settings cameraXRot=\"-5\" cameraYRot=\"35\" />",
+      "        </storeIconRendering>",
+      "    </storeData>",
+      "",
+      "    <base>",
+      "        <filename>I3D/${13:$6}.i3d</filename>",
+      "        <boughtWithFarmland>false</boughtWithFarmland>",
+      "        <canBeRenamed>true</canBeRenamed>",
+      "    </base>",
+      "",
+      "    <placement useRandomYRotation=\"false\" useManualYRotation=\"true\">",
+      "        <testAreas>",
+      "            <testArea startNode=\"testArea1Start\" endNode=\"testArea1End\" />",
+      "        </testAreas>",
+      "        <sounds>",
+      "            <place template=\"${14|smallImp,medImp,largeImp|}\" />",
+      "        </sounds>",
+      "    </placement>",
+      "",
+      "    <clearAreas>",
+      "        <clearArea startNode=\"clearArea1Start\" widthNode=\"clearArea1Width\" heightNode=\"clearArea1Height\"/>",
+      "    </clearAreas>",
+      "",
+      "    <leveling requireLeveling=\"true\" maxSmoothDistance=\"10\" maxSlope=\"75\" maxEdgeAngle=\"30\">",
+      "        <levelAreas>",
+      "            <levelArea startNode=\"levelArea1Start\" widthNode=\"levelArea1Width\" heightNode=\"levelArea1Height\" groundType=\"${15|asphalt,concrete,gravel,dirt,grass|}\"/>",
+      "        </levelAreas>",
+      "    </leveling>",
+      "",
+      "    <i3dMappings>",
+      "        <i3dMapping id=\"clearArea1Start\" node=\"0|0\"/>",
+      "        <i3dMapping id=\"clearArea1Width\" node=\"0|0|0\"/>",
+      "        <i3dMapping id=\"clearArea1Height\" node=\"0|0|1\"/>",
+      "        <i3dMapping id=\"levelArea1Start\" node=\"1|0\"/>",
+      "        <i3dMapping id=\"levelArea1Width\" node=\"1|0|0\"/>",
+      "        <i3dMapping id=\"levelArea1Height\" node=\"1|0|1\"/>",
+      "        <i3dMapping id=\"testArea1Start\" node=\"2|0\"/>",
+      "        <i3dMapping id=\"testArea1End\" node=\"2|0|0\"/>",
+      "        $0",
+      "    </i3dMappings>",
+      "</placeable>"
+    ],
+    "description": "Esqueleto de placeable (storeData, placement, áreas e i3dMappings)"
+  },
+
+  "FS: storeItem": {
+    "scope": "xml",
+    "prefix": "fsstoreitem",
+    "body": ["<storeItem xmlFilename=\"XML/${1:Item}.xml\"/>"],
+    "description": "Linha de storeItem para o modDesc"
+  },
+
+  "FS: nome em 4 idiomas": {
+    "scope": "xml",
+    "prefix": "fsname",
+    "body": [
+      "<name>",
+      "    <en>${1:Name}</en>",
+      "    <de>${2:$1}</de>",
+      "    <fr>${3:$1}</fr>",
+      "    <br>${4:$1}</br>",
+      "</name>"
+    ],
+    "description": "Bloco <name> em en/de/fr/br"
+  },
+
+  "FS: descrição em 4 idiomas": {
+    "scope": "xml",
+    "prefix": "fsdesc",
+    "body": [
+      "<description>",
+      "    <en><![CDATA[${1:Description}",
+      "",
+      "Change Log ${2:1.0.0.0}:",
+      "- ${3:Initial release}]]></en>",
+      "    <de><![CDATA[${4:$1}",
+      "",
+      "Änderungsprotokoll $2:",
+      "- ${5:Erstveröffentlichung}]]></de>",
+      "    <fr><![CDATA[${6:$1}",
+      "",
+      "Journal des modifications $2 :",
+      "- ${7:Première version}]]></fr>",
+      "    <br><![CDATA[${8:$1}",
+      "",
+      "Registro de alterações $2:",
+      "- ${9:Lançamento inicial}]]></br>",
+      "</description>"
+    ],
+    "description": "Bloco <description> com CDATA e changelog em en/de/fr/br"
+  },
+
+  "FS: indoorArea": {
+    "scope": "xml",
+    "prefix": "fsindoor",
+    "body": [
+      "<indoorAreas>",
+      "    <indoorArea startNode=\"indoorArea${1:1}Start\" widthNode=\"indoorArea$1Width\" heightNode=\"indoorArea$1Height\" />",
+      "</indoorAreas>"
+    ],
+    "description": "Área coberta (sem chuva/neve)"
+  },
+
+  "FS: tipOcclusion + AI updateArea": {
+    "scope": "xml",
+    "prefix": "fstipocclusion",
+    "body": [
+      "<tipOcclusionUpdateAreas>",
+      "    <tipOcclusionUpdateArea startNode=\"tipOcclusionUpdateArea${1:1}Start\" endNode=\"tipOcclusionUpdateArea$1End\" />",
+      "</tipOcclusionUpdateAreas>",
+      "",
+      "<ai>",
+      "    <updateAreas>",
+      "        <updateArea startNode=\"tipOcclusionUpdateArea$1Start\" endNode=\"tipOcclusionUpdateArea$1End\" />",
+      "    </updateAreas>",
+      "</ai>"
+    ],
+    "description": "tipOcclusionUpdateAreas e ai/updateAreas"
+  },
+
+  "FS: portão animado": {
+    "scope": "xml",
+    "prefix": "fsanimated",
+    "body": [
+      "<animatedObject saveId=\"${1:gate01}\">",
+      "    <animation duration=\"${2:3}\">",
+      "        <part node=\"${3:gateNode}\">",
+      "            <keyFrame time=\"0.0\" translation=\"${4:0 0 0}\"/>",
+      "            <keyFrame time=\"1.0\" translation=\"${5:0 0 0}\"/>",
+      "        </part>",
+      "    </animation>",
+      "    <controls triggerNode=\"${6:triggerDoor01}\" posAction=\"ACTIVATE_HANDTOOL\" posText=\"${7|action_openGate,action_openDoor|}\" negText=\"${8|action_closeGate,action_closeDoor|}\" />",
+      "    <sounds>",
+      "        <moving linkNode=\"$3\" template=\"${9:slidingGateMetalLoop}\" />",
+      "        <posEnd linkNode=\"$3\" template=\"${10:slidingGateMetalOpen}\" />",
+      "        <negEnd linkNode=\"$3\" template=\"${11:slidingGateMetalClose}\" />",
+      "    </sounds>",
+      "</animatedObject>"
+    ],
+    "description": "animatedObject (portão de correr com trigger e sons)"
+  },
+
+  "FS: portão animado (rotação)": {
+    "scope": "xml",
+    "prefix": "fsanimatedrot",
+    "body": [
+      "<animatedObject saveId=\"${1:door01}\">",
+      "    <animation duration=\"${2:2}\">",
+      "        <part node=\"${3:doorNode}\">",
+      "            <keyFrame time=\"0.0\" rotation=\"${4:0 0 0}\"/>",
+      "            <keyFrame time=\"1.0\" rotation=\"${5:0 90 0}\"/>",
+      "        </part>",
+      "    </animation>",
+      "    <controls triggerNode=\"${6:triggerDoor01}\" posAction=\"ACTIVATE_HANDTOOL\" posText=\"action_openDoor\" negText=\"action_closeDoor\" />",
+      "</animatedObject>"
+    ],
+    "description": "animatedObject girando (porta de abrir)"
+  },
+
+  "FS: grupo de luzes": {
+    "scope": "xml",
+    "prefix": "fslights",
+    "body": [
+      "<lights>",
+      "    <sharedLight filename=\"\\$data/shared/assets/lights/${1:rudolfHormann/light150}.xml\" linkNode=\"${2:lightNode01}\" groupIndex=\"1\" />",
+      "    $0",
+      "    <realLights>",
+      "        <low>",
+      "            <light node=\"realLightsLow\" groupIndex=\"1\"/>",
+      "        </low>",
+      "        <high>",
+      "            <light node=\"realLightsHigh\" groupIndex=\"1\"/>",
+      "        </high>",
+      "    </realLights>",
+      "",
+      "    <group name=\"\\$l10n_action_placeableLightShed\" triggerNode=\"${3:lightTrigger}\">",
+      "        <sounds>",
+      "            <toggle template=\"lizardFloodLight\" innerRadius=\"50\" outerRadius=\"100\" volumeScale=\"0.8\"/>",
+      "        </sounds>",
+      "    </group>",
+      "</lights>"
+    ],
+    "description": "Bloco <lights> com realLights e interruptor"
+  },
+
+  "FS: sharedLight": {
+    "scope": "xml",
+    "prefix": "fslight",
+    "body": [
+      "<sharedLight filename=\"\\$data/shared/assets/lights/${1|rudolfHormann/light150,terraLed/spotlight20W|}.xml\" linkNode=\"${2:lightNode01}\" groupIndex=\"${3:1}\" />"
+    ],
+    "description": "Uma luz compartilhada do jogo"
+  },
+
+  "FS: dynamicallyLoadedPart": {
+    "scope": "xml",
+    "prefix": "fsdynpart",
+    "body": [
+      "<dynamicallyLoadedPart node=\"0\" linkNode=\"${1:powerSwitch01}\" filename=\"\\$data/shared/assets/${2:lights/rudolfHormann/powerSwitch}.i3d\" />"
+    ],
+    "description": "Peça carregada de outro i3d"
+  },
+
+  "FS: i3dMapping": {
+    "scope": "xml",
+    "prefix": "fsmap",
+    "body": ["<i3dMapping id=\"${1:nodeName}\" node=\"${2:0>0|0}\"/>"],
+    "description": "Uma linha de i3dMapping"
+  },
+
+  "FS: área com início/largura/altura": {
+    "scope": "xml",
+    "prefix": "fsarea",
+    "body": [
+      "<i3dMapping id=\"${1|clearArea,levelArea,indoorArea|}${2:1}Start\" node=\"${3:0|0}\"/>",
+      "<i3dMapping id=\"$1$2Width\" node=\"$3|0\"/>",
+      "<i3dMapping id=\"$1$2Height\" node=\"$3|1\"/>"
+    ],
+    "description": "As 3 linhas de i3dMapping de uma área"
+  }
+}

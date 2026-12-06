@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const { BRAND_COLORS, LINKS } = require('./brand');
 const { IanModdingTreeProvider } = require('./panel');
 const { createStatusBarItem } = require('./statusBar');
+const { newFsMod } = require('./fsNewMod');
 
 /**
  * Chamado quando a extensão é ativada.
@@ -23,7 +24,8 @@ function activate(context) {
     vscode.commands.registerCommand('ianModding.copyColor', copyColor),
     vscode.commands.registerCommand('ianModding.openLink', openLink),
     vscode.commands.registerCommand('ianModding.openMenu', openMenu),
-    vscode.commands.registerCommand('ianModding.selectTheme', selectTheme)
+    vscode.commands.registerCommand('ianModding.selectTheme', selectTheme),
+    vscode.commands.registerCommand('ianModding.newFsMod', newFsMod)
   );
 }
 
@@ -61,6 +63,7 @@ async function selectTheme() {
 async function openMenu() {
   const items = [
     { label: '$(symbol-color) Copiar cor da marca', run: copyBrandColor },
+    { label: '$(new-folder) Novo mod FS', run: () => newFsMod() },
     { label: '$(color-mode) Trocar tema Ian Modding', run: selectTheme },
     { label: '', kind: vscode.QuickPickItemKind.Separator },
     ...LINKS.map((l) => ({ label: `$(${l.icon}) ${l.label}`, description: l.url, run: () => openLink(l.url) }))
