@@ -31,7 +31,8 @@
   ],
   "main": "./src/extension.js",
   "activationEvents": [
-    "onStartupFinished"
+    "onStartupFinished",
+    "onLanguage:xml"
   ],
   "scripts": {
     "icons": "node scripts/build-icons.js",
@@ -175,6 +176,11 @@
           "type": "string",
           "default": "FS25_",
           "description": "Prefixo da pasta dos mods novos."
+        },
+        "ianModding.fs.autoCloseTags": {
+          "type": "boolean",
+          "default": true,
+          "description": "Fechar a tag sozinho ao digitar \">\" nos XMLs de Farming Simulator."
         }
       }
     }

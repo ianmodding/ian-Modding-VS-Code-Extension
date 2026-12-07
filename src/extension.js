@@ -3,6 +3,7 @@ const { BRAND_COLORS, LINKS } = require('./brand');
 const { IanModdingTreeProvider } = require('./panel');
 const { createStatusBarItem } = require('./statusBar');
 const { newFsMod } = require('./fsNewMod');
+const { registerFsCompletion } = require('./fsCompletion');
 
 /**
  * Chamado quando a extensão é ativada.
@@ -14,6 +15,9 @@ function activate(context) {
   context.subscriptions.push(
     vscode.window.registerTreeDataProvider('ianModding.panel', new IanModdingTreeProvider())
   );
+
+  // Autocompletar dos XMLs de Farming Simulator
+  registerFsCompletion(context);
 
   // Barra de status
   context.subscriptions.push(createStatusBarItem());

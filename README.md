@@ -12,6 +12,7 @@ Temas, ícones, snippets e ferramentas oficiais do Ian Modding.
 | **Snippets** | `imheader`, `imtodo`, `imfix`, `imsection`, `imcolors` + Tab |
 | **Painel lateral** | Ícone "IM" na barra da esquerda: links, paleta e atalhos |
 | **Novo mod FS** | `Ctrl+Shift+P` → "Ian Modding: Novo mod FS", ou botão direito numa pasta |
+| **Autocompletar de FS (XML)** | Em modDesc e placeable: sugere tags filhas, idiomas, atributos, valores e ids do i3dMapping; fecha a tag ao digitar `>` |
 | **Snippets de FS (XML)** | `fsmoddesc`, `fsplaceable`, `fsname`, `fsdesc`, `fsanimated`, `fslights`… + Tab |
 | **Barra de status** | Botão "Ian Modding" no canto inferior direito |
 
@@ -50,6 +51,8 @@ src/brand.js         paleta e links (edite seus links aqui)
 src/panel.js         painel lateral
 src/statusBar.js     botão da barra de status
 src/fsNewMod.js      comando Novo mod FS
+src/fsSchema.js      estrutura dos XMLs de FS (adicione tags aqui)
+src/fsCompletion.js  autocompletar dos XMLs de FS
 themes/              temas de cor
 icons/               tema de ícones (gerado por scripts/build-icons.js)
 snippets/            snippets
