@@ -5,6 +5,14 @@
   "version": "0.0.1",
   "publisher": "ianmodding",
   "license": "MIT",
+  "homepage": "https://ianmodding.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ianmodding/ian-Modding-VS-Code-Extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ianmodding/ian-Modding-VS-Code-Extension/issues"
+  },
   "icon": "resources/icon.png",
   "galleryBanner": {
     "color": "#10140E",

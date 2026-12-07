@@ -75,3 +75,10 @@ resources/           logo oficial: im-symbol-activitybar.svg (barra lateral), lo
 - **Testar:** abra a pasta no VS Code e aperte **F5**.
 - **Regerar ícones:** `npm run icons`
 - **Gerar o .vsix:** `npm run package`
+
+## Links
+
+- YouTube: https://www.youtube.com/@ianmodding
+- Instagram: https://www.instagram.com/ian_modding
+- GitHub: https://github.com/ianmodding
+- Site: https://ianmodding.vercel.app/

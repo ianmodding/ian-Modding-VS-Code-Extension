@@ -9,14 +9,12 @@ const BRAND_COLORS = [
   { label: 'Preto', hex: '#10140E', detail: 'Fundo da marca. Frente do logo em fundo claro ou verde' }
 ];
 
-// TODO: coloque aqui os seus links de verdade.
 // `icon` é o nome de um ícone do VS Code (https://code.visualstudio.com/api/references/icons-in-labels).
 const LINKS = [
-  { label: 'YouTube', url: 'https://youtube.com/@SEU_CANAL', icon: 'device-camera-video' },
-  { label: 'Discord', url: 'https://discord.gg/SEU_CONVITE', icon: 'comment-discussion' },
-  { label: 'Instagram', url: 'https://instagram.com/SEU_USUARIO', icon: 'heart' },
-  { label: 'GitHub', url: 'https://github.com/SEU_USUARIO', icon: 'github' },
-  { label: 'Site', url: 'https://SEU_SITE.com', icon: 'globe' }
+  { label: 'YouTube', url: 'https://www.youtube.com/@ianmodding', icon: 'device-camera-video' },
+  { label: 'Instagram', url: 'https://www.instagram.com/ian_modding', icon: 'heart' },
+  { label: 'GitHub', url: 'https://github.com/ianmodding', icon: 'github' },
+  { label: 'Site', url: 'https://ianmodding.vercel.app/', icon: 'globe' }
 ];
 
 module.exports = { BRAND_COLORS, LINKS };
