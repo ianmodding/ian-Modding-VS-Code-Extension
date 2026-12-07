@@ -40,7 +40,7 @@ function getContext(text) {
       // Dentro de <tag ... : atributos ou valor de atributo
       const valueMatch = /([\w:.-]+)\s*=\s*"([^"]*)$/.exec(open[2]);
       const present = [...open[2].matchAll(/([\w:.-]+)\s*=/g)].map((x) => x[1]);
-      if (valueMatch) return { kind: 'value', stack, tag: open[1], attr: valueMatch[1], typed: valueMatch[2] };
+      if (valueMatch) return { kind: 'value', stack, tag: open[1], attr: valueMatch[1], typed: valueMatch[2], attrsText: open[2] };
       if ((open[2].match(/"/g) || []).length % 2 === 1) return { kind: 'none' };
       return { kind: 'attr', stack, tag: open[1], present };
     }
@@ -48,7 +48,7 @@ function getContext(text) {
       return { kind: tagText.startsWith('</') ? 'close' : 'element', stack, typedFrom: lastEnd + lt };
     }
   }
-  return { kind: 'element', stack, typedFrom: null };
+  return { kind: 'element', stack, typedFrom: null, textTyped: /[^<>\s]*$/.exec(rest)[0] };
 }
 
 /** Acha a definição do elemento seguindo a pilha a partir da raiz. */
@@ -107,6 +107,69 @@ function collectNodes(fullText) {
   return { mapped, used };
 }
 
+/** Pasta do mod: sobe a partir do arquivo até achar um modDesc.xml. */
+async function findModRoot(docUri) {
+  if (docUri.scheme !== 'file') return null;
+  let dir = vscode.Uri.joinPath(docUri, '..');
+  for (let i = 0; i < 8; i++) {
+    try {
+      await vscode.workspace.fs.stat(vscode.Uri.joinPath(dir, 'modDesc.xml'));
+      return dir;
+    } catch {
+      const parent = vscode.Uri.joinPath(dir, '..');
+      if (parent.path === dir.path) return null;
+      dir = parent;
+    }
+  }
+  return null;
+}
+
+// Lista de arquivos do mod (guardada por 30 s para não ler o disco a cada tecla).
+const fileCache = new Map();
+async function listModFiles(root) {
+  const key = root.toString();
+  const cached = fileCache.get(key);
+  if (cached && Date.now() - cached.time < 30000) return cached.files;
+
+  const files = [];
+  const queue = [{ uri: root, rel: '', depth: 0 }];
+  let dirs = 0;
+  while (queue.length && dirs < 400 && files.length < 3000) {
+    const { uri, rel, depth } = queue.shift();
+    dirs++;
+    let entries;
+    try {
+      entries = await vscode.workspace.fs.readDirectory(uri);
+    } catch {
+      continue;
+    }
+    for (const [name, type] of entries) {
+      const childRel = rel ? `${rel}/${name}` : name;
+      if (type === vscode.FileType.Directory) {
+        if (depth < 7 && !name.startsWith('.')) queue.push({ uri: vscode.Uri.joinPath(uri, name), rel: childRel, depth: depth + 1 });
+      } else {
+        files.push(childRel);
+      }
+    }
+  }
+  fileCache.set(key, { time: Date.now(), files });
+  return files;
+}
+
+async function readModDesc(root) {
+  try {
+    return Buffer.from(await vscode.workspace.fs.readFile(vscode.Uri.joinPath(root, 'modDesc.xml'))).toString('utf8');
+  } catch {
+    return '';
+  }
+}
+
+function randomHex(n) {
+  let out = '';
+  for (let i = 0; i < n; i++) out += Math.floor(Math.random() * 16).toString(16);
+  return out;
+}
+
 class FsCompletionProvider {
   provideCompletionItems(document, position, _token, completionContext) {
     const text = document.getText(new vscode.Range(new vscode.Position(0, 0), position));
@@ -142,6 +205,9 @@ class FsCompletionProvider {
 
     const parent = resolve(ctx.stack);
     if (!parent || parent.isLang) return [];
+
+    // Texto de uma tag que é caminho de arquivo (ex.: <iconFilename>)
+    if (parent.textFile && ctx.typedFrom === null) return this.textFileItems(parent.textFile, ctx.textTyped, document, position);
 
     if (parent.langs) {
       const all = new vscode.CompletionItem(`${prefix}${MAIN_LANGS.join('/')}`, vscode.CompletionItemKind.Snippet);
@@ -181,6 +247,20 @@ class FsCompletionProvider {
     return item;
   }
 
+  async textFileItems(ext, typed, document, position) {
+    const root = await findModRoot(document.uri);
+    if (!root) return [];
+    const range = new vscode.Range(position.translate(0, -typed.length), position);
+    return (await listModFiles(root))
+      .filter((f) => f.toLowerCase().endsWith(ext))
+      .map((f) => {
+        const item = new vscode.CompletionItem(f, vscode.CompletionItemKind.File);
+        item.detail = 'arquivo do mod';
+        item.range = range;
+        return item;
+      });
+  }
+
   closeItems(ctx, document, position) {
     const open = ctx.stack[ctx.stack.length - 1];
     if (!open) return [];
@@ -208,16 +288,20 @@ class FsCompletionProvider {
       });
   }
 
-  valueItems(ctx, document, position) {
+  async valueItems(ctx, document, position) {
     const def = resolve([...ctx.stack, ctx.tag]);
     const spec = def && def.attrs && def.attrs[ctx.attr];
     const start = position.translate(0, -ctx.typed.length);
     const range = new vscode.Range(start, position);
     const items = [];
+    const seen = new Set();
     const add = (value, kind, detail) => {
+      if (seen.has(value)) return;
+      seen.add(value);
       const item = new vscode.CompletionItem(value, kind);
       item.detail = detail;
       item.range = range;
+      item.sortText = `1${String(items.length).padStart(4, '0')}`;
       items.push(item);
     };
 
@@ -232,6 +316,52 @@ class FsCompletionProvider {
         items[items.length - 1].sortText = (hint && id.toLowerCase().includes(hint) ? '0' : '1') + id;
       });
     }
+    if (spec && spec.uniqueId) {
+      const item = new vscode.CompletionItem(`placeable${randomHex(32)}`, vscode.CompletionItemKind.Value);
+      item.detail = 'Ian Modding · id novo';
+      item.range = range;
+      item.sortText = '0';
+      items.push(item);
+    }
+
+    if (spec && spec.nextId) {
+      const re = new RegExp(`<${spec.nextId}\\b[^>]*\\bid\\s*=\\s*"(\\d+)"`, 'g');
+      const ids = [...document.getText().matchAll(re)].map((m) => Number(m[1]));
+      const next = ids.length ? Math.max(...ids) + 1 : 1;
+      const item = new vscode.CompletionItem(String(next), vscode.CompletionItemKind.Value);
+      item.detail = 'próximo número livre';
+      item.range = range;
+      item.sortText = '0';
+      items.push(item);
+    }
+
+    if (spec && (spec.file || spec.mapFile || spec.dependency)) {
+      const root = await findModRoot(document.uri);
+      if (root) {
+        if (spec.dependency) {
+          const deps = [...(await readModDesc(root)).matchAll(/<dependency>\s*([^<\s]+)\s*<\/dependency>/g)].map((m) => m[1]);
+          deps.forEach((d) => add(d, vscode.CompletionItemKind.Module, 'dependência do modDesc'));
+        }
+        if (spec.file || spec.mapFile) {
+          const files = (await listModFiles(root)).filter(
+            (f) => f.toLowerCase().endsWith(spec.file || '.xml') && f.toLowerCase() !== 'moddesc.xml'
+          );
+          files.forEach((f) => add(spec.mapFile ? '$mapdir$/' + f : f, vscode.CompletionItemKind.File, 'arquivo do mod'));
+        }
+      }
+      if (spec.mapFile) {
+        const modName = /\bmodName\s*=\s*"([^"]+)"/.exec(ctx.attrsText || '');
+        if (modName) {
+          const item = new vscode.CompletionItem('$moddir$' + modName[1] + '/', vscode.CompletionItemKind.Folder);
+          item.detail = 'pasta do mod do modName';
+          item.range = range;
+          item.sortText = '0';
+          item.command = { command: 'editor.action.triggerSuggest', title: '' };
+          items.push(item);
+        }
+      }
+    }
+
     if (ctx.tag === 'i3dMapping' && ctx.attr === 'id') {
       used.forEach((id) => {
         if (!mapped.has(id)) add(id, vscode.CompletionItemKind.Reference, 'usado no arquivo, ainda sem i3dMapping');

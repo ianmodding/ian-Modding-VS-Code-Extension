@@ -12,7 +12,7 @@ Temas, ícones, snippets e ferramentas oficiais do Ian Modding.
 | **Snippets** | `imheader`, `imtodo`, `imfix`, `imsection`, `imcolors` + Tab |
 | **Painel lateral** | Ícone "IM" na barra da esquerda: links, paleta e atalhos |
 | **Novo mod FS** | `Ctrl+Shift+P` → "Ian Modding: Novo mod FS", ou botão direito numa pasta |
-| **Autocompletar de FS (XML)** | Em modDesc e placeable: sugere tags filhas, idiomas, atributos, valores e ids do i3dMapping; fecha a tag ao digitar `>` |
+| **Autocompletar de FS (XML)** | Em modDesc (mod e mapa), placeable, farmlands.xml e placeables.xml do mapa: sugere tags filhas, idiomas, atributos, valores e ids do i3dMapping; fecha a tag ao digitar `>` |
 | **Snippets de FS (XML)** | `fsmoddesc`, `fsplaceable`, `fsname`, `fsdesc`, `fsanimated`, `fslights`… + Tab |
 | **Barra de status** | Botão "Ian Modding" no canto inferior direito |
 
@@ -30,6 +30,17 @@ Temas, ícones, snippets e ferramentas oficiais do Ian Modding.
 | `fslights` / `fslight` | Bloco de luzes / uma luz |
 | `fsdynpart` | dynamicallyLoadedPart |
 | `fsmap` / `fsarea` | i3dMapping / 3 mappings de uma área |
+
+### Sugestões que leem o seu mod
+
+| Onde | Sugere |
+|---|---|
+| `modName="` (placeables.xml) | os mods das `<dependencies>` do modDesc |
+| `filename="` (placeables.xml) | `$moddir$<modName>/` e `$mapdir$/...` dos XMLs do mapa |
+| `uniqueId="` | um id novo aleatório |
+| `<farmland id="` | o próximo número livre |
+| `xmlFilename`, `configFilename`, `<iconFilename>`, `<image>`, `<filename>` | arquivos que existem na pasta do mod |
+| `startNode`, `linkNode`, `triggerNode`… | os ids do `<i3dMapping>` do arquivo |
 
 Configurações (`ianModding.fs.*`): autor padrão, `descVersion` e prefixo da pasta (`FS25_`).
 

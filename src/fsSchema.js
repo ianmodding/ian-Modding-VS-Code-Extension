@@ -4,10 +4,16 @@
 //   children: { nomeDoFilho: definição }
 //   attrs:    { atributo: { values?: [...], node?: true, doc? } }
 //             node: true = o valor é um nome de nó do i3dMapping
+//             file: '.xml' = sugere arquivos com essa extensão da pasta do mod
+//             mapFile: true = sugere $mapdir$/... e $moddir$<modName>/
+//             dependency: true = sugere os mods das <dependencies> do modDesc
+//             uniqueId: true = gera um id novo
+//             nextId: 'tag' = sugere o próximo número livre entre as <tag id="">
 //   required: atributos que já entram ao completar a tag
 //   empty:    true = tag sem conteúdo (<tag ... />)
 //   body:     conteúdo inicial (snippet) entre as tags
 //   langs:    'text' | 'cdata' = filhos são idiomas
+//   textFile: '.dds' = no texto da tag, sugere arquivos com essa extensão
 //   doc:      descrição que aparece na lista
 
 // Idiomas do FS (código da tag). Os 4 primeiros aparecem no topo da lista.
@@ -23,6 +29,7 @@ const MAIN_LANGS = ['en', 'de', 'fr', 'br'];
 
 const BOOL = ['true', 'false'];
 const text = (doc, body = '$1') => ({ body, doc });
+const fileText = (ext, doc, body = '$1') => ({ body, doc, textFile: ext });
 const langText = (doc) => ({ langs: 'text', doc });
 const langCdata = (doc) => ({ langs: 'cdata', doc });
 const node = (doc) => ({ node: true, doc });
@@ -99,24 +106,50 @@ const animatedObject = {
 const MOD_DESC = {
   doc: 'Descrição do mod',
   required: ['descVersion'],
-  attrs: { descVersion: { values: ['111'] } },
+  attrs: { descVersion: { values: ['116', '111'] } },
   children: {
     author: text('Autor do mod'),
+    contributors: text('Quem ajudou no mod'),
     version: text('Versão (ex.: 1.0.0.0)', '${1:1.0.0.0}'),
     title: langText('Título do mod'),
     description: langCdata('Descrição do mod'),
-    iconFilename: text('Ícone do mod (.dds)', 'icon_${1:Nome}.dds'),
+    iconFilename: fileText('.dds', 'Ícone do mod (.dds)'),
+    dependencies: {
+      doc: 'Outros mods que este precisa',
+      children: { dependency: text('Nome do mod (ex.: FS25_Nome)', 'FS25_${1}') }
+    },
+    maps: {
+      doc: 'Mapas deste mod',
+      children: {
+        map: {
+          required: ['id', 'configFilename'],
+          attrs: {
+            id: { doc: 'Id do mapa' },
+            configFilename: { file: '.xml', values: ['map/map.xml'] },
+            defaultHandToolsXMLFilename: { values: ['$data/handTools/hands.xml'] },
+            defaultVehiclesXMLFilename: { file: '.xml', values: ['map/config/vehicles.xml'] },
+            defaultPlaceablesXMLFilename: { file: '.xml', values: ['map/config/placeables.xml'] },
+            defaultItemsXMLFilename: { file: '.xml', values: ['map/config/items.xml', '$data/maps/mapUS/config/items.xml'] }
+          },
+          children: {
+            title: langText('Nome do mapa'),
+            description: langText('Texto de boas-vindas'),
+            iconFilename: fileText('.dds', 'Imagem do mapa (.dds)')
+          }
+        }
+      }
+    },
     multiplayer: { empty: true, required: ['supported'], attrs: { supported: { values: BOOL } } },
     storeItems: {
       doc: 'Itens que aparecem na loja',
       children: {
-        storeItem: { empty: true, required: ['xmlFilename'], attrs: { xmlFilename: { doc: 'Caminho do XML do item' } } }
+        storeItem: { empty: true, required: ['xmlFilename'], attrs: { xmlFilename: { file: '.xml', doc: 'Caminho do XML do item' } } }
       }
     },
     extraSourceFiles: {
       doc: 'Scripts Lua do mod',
       children: {
-        sourceFile: { empty: true, required: ['filename'], attrs: { filename: {} } }
+        sourceFile: { empty: true, required: ['filename'], attrs: { filename: { file: '.lua' } } }
       }
     },
     l10n: {
@@ -146,7 +179,7 @@ const PLACEABLE = {
       children: {
         name: langText('Nome na loja'),
         functions: { children: { function: text('Função (ex.: $l10n_function_garage)') } },
-        image: text('Imagem da loja (.dds)', 'Store/store_${1:Nome}.dds'),
+        image: fileText('.dds', 'Imagem da loja (.dds)'),
         price: text('Preço'),
         dailyUpkeep: text('Manutenção diária'),
         lifetime: text('Vida útil', '${1:1000}'),
@@ -176,7 +209,7 @@ const PLACEABLE = {
     },
     base: {
       children: {
-        filename: text('Arquivo i3d', 'I3D/${1:Nome}.i3d'),
+        filename: fileText('.i3d', 'Arquivo i3d'),
         boughtWithFarmland: text('Comprado junto com o terreno', '${1|false,true|}'),
         canBeRenamed: text('Pode ser renomeado', '${1|true,false|}')
       }
@@ -268,6 +301,89 @@ const PLACEABLE = {
   }
 };
 
-const ROOTS = { modDesc: MOD_DESC, placeable: PLACEABLE };
+// map/config/farmlands.xml (a raiz também se chama <map>)
+const FARMLANDS_MAP = {
+  doc: 'Raiz do farmlands.xml',
+  attrs: { 'xmlns:xsi': {}, 'xsi:noNamespaceSchemaLocation': {} },
+  children: {
+    farmlands: {
+      doc: 'Lotes de terra',
+      required: ['infoLayer', 'pricePerHa'],
+      attrs: { infoLayer: { values: ['farmlands'] }, pricePerHa: { doc: 'Preço por hectare' } },
+      children: {
+        farmland: {
+          empty: true,
+          required: ['id', 'priceScale', 'npcName'],
+          attrs: {
+            id: { nextId: 'farmland', doc: 'Número do lote (cor no infoLayer)' },
+            priceScale: { values: ['1', '0.1', '0.5', '2'] },
+            npcName: { values: ['GRANDPA', 'FARMER', 'FORESTER', 'ANIMAL_DEALER', 'HELPER'] },
+            defaultFarmProperty: { values: BOOL, doc: 'Começa como do jogador (carreira nova)' },
+            showOnFarmlandsScreen: { values: BOOL }
+          }
+        }
+      }
+    }
+  }
+};
+
+// Animação salva de um placeable (no placeables.xml / savegame)
+const savedAnimatedObjects = {
+  children: {
+    animatedObject: { empty: true, required: ['time', 'direction'], attrs: { id: {}, time: { values: ['0.000000', '1.000000'] }, direction: { values: ['0', '1', '-1'] } } }
+  }
+};
+const storageFarm = { empty: true, required: ['farmId'], attrs: { farmId: { values: ['1', '0'] }, index: {} } };
+
+// map/config/placeables.xml: itens já colocados no mapa
+const MAP_PLACEABLES = {
+  doc: 'Itens já colocados no mapa',
+  required: ['version'],
+  attrs: { version: { values: ['1'] } },
+  children: {
+    placeable: {
+      doc: 'Um item colocado no mapa',
+      required: ['filename', 'uniqueId', 'position', 'rotation'],
+      attrs: {
+        modName: { dependency: true, doc: 'Mod de onde vem o item' },
+        filename: { mapFile: true, doc: '$mapdir$/... (do mapa), $moddir$Mod/... (de outro mod) ou data/... (do jogo)' },
+        uniqueId: { uniqueId: true },
+        position: { doc: 'x y z' },
+        rotation: { doc: 'x y z em graus' },
+        age: { values: ['0.000000'] },
+        price: {},
+        farmId: { values: ['0', '1'], doc: '0 = ninguém, 1 = jogador' },
+        boughtWithFarmlandOverwrite: { values: BOOL },
+        isPreplaced: { values: BOOL }
+      },
+      children: {
+        configuration: {
+          empty: true,
+          required: ['name', 'id', 'isActive'],
+          attrs: { name: { values: ['color', 'solarPanels'] }, id: {}, isActive: { values: BOOL } }
+        },
+        animatedObjects: savedAnimatedObjects,
+        newFence: {
+          doc: 'Cerca desenhada',
+          children: {
+            segment: {
+              required: ['start', 'end', 'id'],
+              attrs: { start: { doc: 'x y z' }, end: { doc: 'x y z' }, id: { values: ['SEGMENT', 'GATE6m', 'GATE8m'] }, reversed: { values: BOOL } },
+              children: { animatedObject: savedAnimatedObjects.children.animatedObject }
+            }
+          }
+        },
+        silo: { children: { storage: storageFarm } },
+        productionPoint: { children: { storage: storageFarm, production: { empty: true, required: ['id', 'isEnabled'], attrs: { id: {}, isEnabled: { values: BOOL } } } } },
+        siloExtension: { attrs: { farmId: { values: ['1', '0'] } }, children: { node: { empty: true, required: ['fillType', 'fillLevel'], attrs: { fillType: {}, fillLevel: {} } } } },
+        husbandry: { children: { storage: { attrs: { farmId: { values: ['1', '0'] } }, children: { node: { empty: true, required: ['fillType', 'fillLevel'], attrs: { fillType: {}, fillLevel: {} } } } } } },
+        farmhouse: { empty: true, required: ['isFreeForAll'], attrs: { isFreeForAll: { values: BOOL } } },
+        wardrobe: { empty: true, required: ['isFreeForAll'], attrs: { isFreeForAll: { values: BOOL } } }
+      }
+    }
+  }
+};
+
+const ROOTS = { modDesc: MOD_DESC, placeable: PLACEABLE, map: FARMLANDS_MAP, placeables: MAP_PLACEABLES };
 
 module.exports = { ROOTS, LANGS, MAIN_LANGS };
