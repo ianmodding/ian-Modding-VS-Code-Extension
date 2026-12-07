@@ -1,80 +1,72 @@
-# Ian Modding — VS Code Extension
+# Ian Modding
 
-Temas, ícones, snippets e ferramentas oficiais do Ian Modding.
+Temas, ícones e ferramentas para quem faz mods de **Farming Simulator** no VS Code.
 
-## O que vem nela
+## Autocompletar nos XMLs de Farming Simulator
 
-| Recurso | Como usar |
+Funciona no `modDesc.xml` (de mod e de mapa), no XML de placeable e nos arquivos de mapa `farmlands.xml` e `placeables.xml`. A extensão sabe em que parte do arquivo você está e sugere só o que cabe ali:
+
+- Dentro de `<title>`, `<name>` ou `<description>`: os idiomas (`en`, `de`, `fr`, `br`…). A opção **en/de/fr/br** coloca os quatro de uma vez.
+- Dentro de `<animatedObjects>`: `<animatedObject>`, e depois `animation`, `controls`, `sounds`…
+- Dentro de uma tag: os atributos que faltam e os valores possíveis (`true`/`false`, `asphalt`, `medImp`…).
+- Ao digitar `>`, a tag fecha sozinha.
+
+Algumas sugestões leem os arquivos do seu mod:
+
+| Onde | O que aparece |
 |---|---|
-| **Tema Ian Modding Dark** | `Ctrl+K Ctrl+T` → Ian Modding Dark |
-| **Tema Ian Modding Light** | `Ctrl+K Ctrl+T` → Ian Modding Light |
-| **Ícones Ian Modding** | `Ctrl+Shift+P` → "File Icon Theme" → Ian Modding Icons |
-| **Snippets** | `imheader`, `imtodo`, `imfix`, `imsection`, `imcolors` + Tab |
-| **Painel lateral** | Ícone "IM" na barra da esquerda: links, paleta e atalhos |
-| **Novo mod FS** | `Ctrl+Shift+P` → "Ian Modding: Novo mod FS", ou botão direito numa pasta |
-| **Autocompletar de FS (XML)** | Em modDesc (mod e mapa), placeable, farmlands.xml e placeables.xml do mapa: sugere tags filhas, idiomas, atributos, valores e ids do i3dMapping; fecha a tag ao digitar `>` |
-| **Snippets de FS (XML)** | `fsmoddesc`, `fsplaceable`, `fsname`, `fsdesc`, `fsanimated`, `fslights`… + Tab |
-| **Barra de status** | Botão "Ian Modding" no canto inferior direito |
-
-## Snippets de Farming Simulator
-
-| Prefixo | O que gera |
-|---|---|
-| `fsmoddesc` | modDesc.xml completo (en/de/fr/br) |
-| `fsplaceable` | Esqueleto de placeable |
-| `fsstoreitem` | Linha de storeItem |
-| `fsname` / `fsdesc` | Nome e descrição em 4 idiomas |
-| `fsindoor` | indoorAreas |
-| `fstipocclusion` | tipOcclusionUpdateAreas + ai/updateAreas |
-| `fsanimated` / `fsanimatedrot` | Portão de correr / porta girando |
-| `fslights` / `fslight` | Bloco de luzes / uma luz |
-| `fsdynpart` | dynamicallyLoadedPart |
-| `fsmap` / `fsarea` | i3dMapping / 3 mappings de uma área |
-
-### Sugestões que leem o seu mod
-
-| Onde | Sugere |
-|---|---|
-| `modName="` (placeables.xml) | os mods das `<dependencies>` do modDesc |
-| `filename="` (placeables.xml) | `$moddir$<modName>/` e `$mapdir$/...` dos XMLs do mapa |
-| `uniqueId="` | um id novo aleatório |
+| `startNode`, `linkNode`, `triggerNode`… | os ids dos `<i3dMapping>` do arquivo |
+| `<i3dMapping id="` | os nós que você usou e ainda não mapeou |
+| `modName="` | os mods das `<dependencies>` do modDesc |
+| `filename="` (placeables do mapa) | `$moddir$<mod>/` e os caminhos `$mapdir$/...` |
+| `uniqueId="` | um id novo |
 | `<farmland id="` | o próximo número livre |
-| `xmlFilename`, `configFilename`, `<iconFilename>`, `<image>`, `<filename>` | arquivos que existem na pasta do mod |
-| `startNode`, `linkNode`, `triggerNode`… | os ids do `<i3dMapping>` do arquivo |
+| `xmlFilename`, `configFilename`, `<iconFilename>`, `<image>` | os arquivos que existem na pasta do mod |
 
-Configurações (`ianModding.fs.*`): autor padrão, `descVersion` e prefixo da pasta (`FS25_`).
+Se a lista não abrir sozinha, aperte `Ctrl+Espaço`.
 
-## Paleta
+## Criar um mod novo
 
-| Cor          | HEX       |
-|--------------|-----------|
-| Verde        | `#B8F900` |
-| Verde escuro | `#6F9A00` |
-| Verde médio  | `#7FA800` |
-| Cinza        | `#8E958B` |
-| Preto        | `#10140E` |
-
-## Estrutura
+`Ctrl+Shift+P` → **Ian Modding: Novo mod FS** (ou clique com o botão direito numa pasta). A extensão pergunta o nome, o autor, o preço e a categoria, e cria a pasta pronta:
 
 ```
-src/extension.js     ponto de entrada: registra tudo
-src/brand.js         paleta e links (edite seus links aqui)
-src/panel.js         painel lateral
-src/statusBar.js     botão da barra de status
-src/fsNewMod.js      comando Novo mod FS
-src/fsSchema.js      estrutura dos XMLs de FS (adicione tags aqui)
-src/fsCompletion.js  autocompletar dos XMLs de FS
-themes/              temas de cor
-icons/               tema de ícones (gerado por scripts/build-icons.js)
-snippets/            snippets
-resources/           logo oficial: im-symbol-activitybar.svg (barra lateral), logo-color.svg, logo-lime.svg, icon.png (ícone da extensão)
+FS25_NomeDoMod/
+  modDesc.xml
+  XML/NomeDoMod.xml
+  I3D/  Store/  textures/
 ```
 
-## Desenvolvimento
+## Snippets
 
-- **Testar:** abra a pasta no VS Code e aperte **F5**.
-- **Regerar ícones:** `npm run icons`
-- **Gerar o .vsix:** `npm run package`
+Num arquivo `.xml`, digite o atalho e aperte **Tab**. O **Tab** também pula de um campo para o outro.
+
+| Atalho | O que cria |
+|---|---|
+| `fsmoddesc` | modDesc completo |
+| `fsplaceable` | placeable completo |
+| `fsname` / `fsdesc` | nome e descrição em 4 idiomas |
+| `fsanimated` / `fsanimatedrot` | portão de correr / porta que gira |
+| `fslights` / `fslight` | bloco de luzes / uma luz |
+| `fsindoor`, `fstipocclusion`, `fsdynpart`, `fsstoreitem`, `fsmap`, `fsarea` | as partes menores |
+
+Em qualquer linguagem: `imheader` (cabeçalho "Feito por Ian Modding"), `imtodo`, `imfix` e `imsection`.
+
+## Temas e ícones
+
+- **Ian Modding Dark** e **Ian Modding Light**: `Ctrl+K` e depois `Ctrl+T`.
+- **Ian Modding Icons** (ícones de arquivos e pastas): `Ctrl+Shift+P` → **File Icon Theme**.
+
+## Painel lateral
+
+Clique no ícone **iM** na barra da esquerda para os links do canal, as cores da marca (clique para copiar) e os atalhos da extensão. O mesmo menu abre pelo botão **Ian Modding** na barra de status.
+
+## Configurações
+
+Em **Configurações → Ian Modding**:
+
+- Autor, `descVersion` e prefixo da pasta (`FS25_`) usados nos mods novos.
+- Fechar a tag sozinho ao digitar `>` (ligado por padrão).
+- Mostrar ou esconder o botão na barra de status.
 
 ## Links
 
