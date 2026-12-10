@@ -10,6 +10,7 @@ src/fsNewMod.js      comando Novo mod FS
 src/fsSchema.js      estrutura dos XMLs de FS (adicione tags aqui)
 src/fsCompletion.js  autocompletar dos XMLs de FS
 src/fsHover.js       passar o mouse e Ctrl+clique (traduções, nós, arquivos)
+src/fsValidate.js    erros nos XMLs enquanto digita (aba Problemas)
 src/fsGame.js        acha a pasta do jogo (log.txt, game.xml, mods)
 src/fsPack.js        comando Empacotar mod (.zip)
 src/zip.js           gerador de zip sem dependências

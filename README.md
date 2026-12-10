@@ -27,6 +27,19 @@ Algumas sugestões leem os arquivos do seu mod:
 
 Se a lista não abrir sozinha, aperte `Ctrl+Espaço`.
 
+## Erros enquanto você digita
+
+Os XMLs do mod são conferidos a cada tecla, e os problemas ficam grifados e aparecem na aba **Problemas**:
+
+- nó que não está nos `<i3dMapping>`, com sugestão quando é erro de digitação ("Você quis dizer `portaTrigger`?")
+- `<i3dMapping>` com id repetido
+- arquivo que não existe na pasta do mod (`.png` e `.dds` valem um pelo outro, como no jogo)
+- `$l10n_` sem tradução nos idiomas exigidos, ou com nome parecido com outro
+- `<title>`, `<description>` e `<name>` sem algum idioma
+- tags que faltam no modDesc (`version`, `description`, `iconFilename`…)
+
+Os idiomas exigidos são `en` e `br`; mude em `ianModding.fs.requiredLanguages`.
+
 ## Passar o mouse e Ctrl+clique
 
 | Em cima de | Passar o mouse | Ctrl+clique |
@@ -87,6 +100,7 @@ Em **Configurações → Ian Modding**:
 
 - Autor, `descVersion` e prefixo da pasta (`FS25_`) usados nos mods novos.
 - Fechar a tag sozinho ao digitar `>` (ligado por padrão).
+- Validação ligada ou desligada e idiomas exigidos.
 - Pasta do jogo, o que fica fora do zip e como acompanhar o log (só os seus mods ou tudo, avisos de erro novo).
 - Mostrar ou esconder o botão na barra de status.
 

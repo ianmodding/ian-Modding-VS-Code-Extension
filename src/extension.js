@@ -4,6 +4,7 @@ const { createStatusBarItem } = require('./statusBar');
 const { newFsMod } = require('./fsNewMod');
 const { registerFsCompletion } = require('./fsCompletion');
 const { registerFsHover } = require('./fsHover');
+const { registerFsValidate } = require('./fsValidate');
 const { packMod, openModsFolder } = require('./fsPack');
 const { registerFsLog } = require('./fsLog');
 
@@ -23,6 +24,9 @@ function activate(context) {
 
   // Explicação ao passar o mouse e Ctrl+clique
   registerFsHover(context);
+
+  // Erros nos XMLs enquanto você digita
+  registerFsValidate(context);
 
   // Log do jogo na aba Problemas (ianModding.openGameLog é registrado aqui)
   registerFsLog(context);

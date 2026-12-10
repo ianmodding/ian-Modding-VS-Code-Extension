@@ -77,6 +77,9 @@ function analyze(doc, pos) {
 // ---------- Dados do mod ----------
 
 function readText(file) {
+  // Arquivo aberto no editor: usa o texto de lá (pode ter mudança ainda não salva).
+  const open = vscode.workspace.textDocuments.find((d) => d.uri.scheme === 'file' && path.resolve(d.uri.fsPath).toLowerCase() === path.resolve(file).toLowerCase());
+  if (open) return open.getText().replace(/^\uFEFF/, '');
   try {
     return fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
   } catch {
@@ -158,6 +161,8 @@ function resolveFile(value, docUri, root) {
   } else {
     candidates = [path.join(root, v), path.join(path.dirname(docUri.fsPath), v)];
   }
+  // O jogo troca .png por .dds sozinho (e vice-versa): os dois valem.
+  if (/\.(png|dds)$/i.test(v)) candidates = candidates.flatMap((c) => [c, c.replace(/\.(png|dds)$/i, (e) => (e.toLowerCase() === '.png' ? '.dds' : '.png'))]);
   const file = candidates.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
   return { file: file ?? null, tried: candidates[0] };
 }
@@ -339,4 +344,4 @@ function registerFsHover(context) {
   );
 }
 
-module.exports = { registerFsHover };
+module.exports = { registerFsHover, readTranslations, resolveFile, isFsDoc, l10nName, FILE_EXT, NODE_ATTR };

@@ -244,6 +244,22 @@
           "type": "boolean",
           "default": false,
           "description": "Mostrar todos os erros e avisos do log, não só os dos mods abertos no VS Code."
+        },
+        "ianModding.fs.validate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostrar erros nos XMLs enquanto você digita (nó sem i3dMapping, arquivo que não existe, tradução faltando...)."
+        },
+        "ianModding.fs.requiredLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "en",
+            "br"
+          ],
+          "markdownDescription": "Idiomas que todo texto precisa ter (`<title>`, `<description>`, `<name>`, traduções `$l10n_`). Ex.: `[\"en\", \"de\", \"fr\", \"br\"]`."
         }
       }
     }
