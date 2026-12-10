@@ -10,6 +10,7 @@ class IanModdingTreeProvider {
   getChildren(element) {
     if (!element) {
       return [
+        section('Farming Simulator', 'tools', 'fs'),
         section('Links', 'link', 'links'),
         section('Paleta da marca', 'symbol-color', 'colors'),
         section('Atalhos', 'zap', 'actions')
@@ -17,6 +18,13 @@ class IanModdingTreeProvider {
     }
 
     switch (element.id) {
+      case 'fs':
+        return [
+          leaf('Novo mod FS', 'new-folder', { command: 'ianModding.newFsMod', title: 'Novo mod FS' }),
+          leaf('Empacotar mod (.zip)', 'package', { command: 'ianModding.packMod', title: 'Empacotar mod' }, undefined, 'Zipa o mod e salva na pasta mods do jogo'),
+          leaf('Abrir log do jogo', 'output', { command: 'ianModding.openGameLog', title: 'Abrir log do jogo' }, undefined, 'log.txt do Farming Simulator 25'),
+          leaf('Abrir pasta mods', 'folder-opened', { command: 'ianModding.openModsFolder', title: 'Abrir pasta mods' })
+        ];
       case 'links':
         return LINKS.map((l) =>
           leaf(l.label, l.icon, { command: 'ianModding.openLink', title: 'Abrir', arguments: [l.url] }, l.url)
@@ -27,7 +35,6 @@ class IanModdingTreeProvider {
         );
       case 'actions':
         return [
-          leaf('Novo mod FS', 'new-folder', { command: 'ianModding.newFsMod', title: 'Novo mod FS' }),
           leaf('Trocar tema', 'color-mode', { command: 'ianModding.selectTheme', title: 'Trocar tema' }),
           leaf('Usar ícones Ian Modding', 'file-media', {
             command: 'workbench.action.selectIconTheme',

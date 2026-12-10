@@ -38,6 +38,14 @@ FS25_NomeDoMod/
   I3D/  Store/  textures/
 ```
 
+## Testar no jogo
+
+**Empacotar mod (.zip):** `Ctrl+Shift+P` → **Ian Modding: Empacotar mod**, ou clique com o botão direito na pasta do mod. O zip sai com o `modDesc.xml` na raiz e vai direto para a pasta `mods` do jogo, sem arquivos de trabalho (`.blend`, `.psd`, `.git`, backups…). Se o mod já estiver dentro da pasta `mods`, a extensão pergunta onde salvar.
+
+**Erros do jogo no VS Code:** com um mod aberto, a extensão acompanha o `log.txt` do Farming Simulator 25 enquanto você joga. Os erros e avisos dos seus mods aparecem na aba **Problemas**, na linha do arquivo certo: o XML citado no aviso ou a linha do script Lua. Um contador aparece na barra de status e um aviso surge quando aparece um erro novo. **Ian Modding: Abrir log do jogo** abre o log colorido, já no final.
+
+A pasta do jogo é encontrada sozinha, inclusive com os Documentos no OneDrive. Se não encontrar, indique em `ianModding.fs.gameFolder`.
+
 ## Snippets
 
 Num arquivo `.xml`, digite o atalho e aperte **Tab**. O **Tab** também pula de um campo para o outro.
@@ -60,7 +68,7 @@ Em qualquer linguagem: `imheader` (cabeçalho "Feito por Ian Modding"), `imtodo`
 
 ## Painel lateral
 
-Clique no ícone **iM** na barra da esquerda para os links do canal, as cores da marca (clique para copiar) e os atalhos da extensão. O mesmo menu abre pelo botão **Ian Modding** na barra de status.
+Clique no ícone **iM** na barra da esquerda para os links do canal, as ferramentas de Farming Simulator (novo mod, empacotar, log, pasta mods), as cores da marca (clique para copiar) e os atalhos da extensão. O mesmo menu abre pelo botão **Ian Modding** na barra de status.
 
 ## Configurações
 
@@ -68,6 +76,7 @@ Em **Configurações → Ian Modding**:
 
 - Autor, `descVersion` e prefixo da pasta (`FS25_`) usados nos mods novos.
 - Fechar a tag sozinho ao digitar `>` (ligado por padrão).
+- Pasta do jogo, o que fica fora do zip e como acompanhar o log (só os seus mods ou tudo, avisos de erro novo).
 - Mostrar ou esconder o botão na barra de status.
 
 ## Links

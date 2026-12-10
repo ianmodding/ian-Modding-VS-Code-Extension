@@ -2,7 +2,7 @@
   "name": "ian-modding",
   "displayName": "Ian Modding",
   "description": "Temas, ícones, snippets e ferramentas oficiais do Ian Modding para o VS Code.",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "publisher": "ianmodding",
   "license": "MIT",
   "homepage": "https://ianmodding.com/",
@@ -99,6 +99,24 @@
         "icon": "$(new-folder)"
       },
       {
+        "command": "ianModding.packMod",
+        "title": "Empacotar mod (.zip)",
+        "category": "Ian Modding",
+        "icon": "$(package)"
+      },
+      {
+        "command": "ianModding.openGameLog",
+        "title": "Abrir log do jogo",
+        "category": "Ian Modding",
+        "icon": "$(output)"
+      },
+      {
+        "command": "ianModding.openModsFolder",
+        "title": "Abrir pasta mods",
+        "category": "Ian Modding",
+        "icon": "$(folder-opened)"
+      },
+      {
         "command": "ianModding.copyBrandColor",
         "title": "Copiar cor da marca",
         "category": "Ian Modding",
@@ -144,6 +162,16 @@
           "group": "navigation"
         },
         {
+          "command": "ianModding.packMod",
+          "when": "view == ianModding.panel",
+          "group": "navigation"
+        },
+        {
+          "command": "ianModding.openGameLog",
+          "when": "view == ianModding.panel",
+          "group": "navigation"
+        },
+        {
           "command": "ianModding.copyBrandColor",
           "when": "view == ianModding.panel",
           "group": "navigation"
@@ -159,6 +187,11 @@
           "command": "ianModding.newFsMod",
           "when": "explorerResourceIsFolder",
           "group": "ianModding@1"
+        },
+        {
+          "command": "ianModding.packMod",
+          "when": "explorerResourceIsFolder || resourceFilename == modDesc.xml",
+          "group": "ianModding@2"
         }
       ]
     },
@@ -189,6 +222,59 @@
           "type": "boolean",
           "default": true,
           "description": "Fechar a tag sozinho ao digitar \">\" nos XMLs de Farming Simulator."
+        },
+        "ianModding.fs.gameFolder": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Pasta do Farming Simulator 25 com `log.txt`, `game.xml` e `mods` (ex.: `C:\\Users\\voce\\Documents\\My Games\\FarmingSimulator2025`). Vazio = encontrar sozinho, inclusive com Documentos no OneDrive."
+        },
+        "ianModding.fs.zipExclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".git",
+            ".svn",
+            ".vscode",
+            ".idea",
+            "*.blend",
+            "*.blend1",
+            "*.psd",
+            "*.xcf",
+            "*.kra",
+            "*.max",
+            "*.ma",
+            "*.mb",
+            "*.fbx",
+            "*.obj",
+            "*.spp",
+            "*.zip",
+            "*.rar",
+            "*.7z",
+            "*.tmp",
+            "*.bak",
+            "*.log",
+            "Thumbs.db",
+            "desktop.ini",
+            ".DS_Store"
+          ],
+          "markdownDescription": "O que fica de fora do `.zip` em **Empacotar mod**. Sem `/` compara o nome (`*.psd`, `.git`); com `/` compara o caminho a partir da pasta do mod (`source/*`)."
+        },
+        "ianModding.fs.log.watch": {
+          "type": "boolean",
+          "default": true,
+          "description": "Acompanhar o log.txt do jogo quando houver um mod aberto, mostrando os erros na aba Problemas."
+        },
+        "ianModding.fs.log.notify": {
+          "type": "boolean",
+          "default": true,
+          "description": "Avisar quando aparecer erro novo no log enquanto o jogo roda."
+        },
+        "ianModding.fs.log.showAll": {
+          "type": "boolean",
+          "default": false,
+          "description": "Mostrar todos os erros e avisos do log, não só os dos mods abertos no VS Code."
         }
       }
     }

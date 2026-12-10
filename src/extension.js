@@ -4,6 +4,8 @@ const { IanModdingTreeProvider } = require('./panel');
 const { createStatusBarItem } = require('./statusBar');
 const { newFsMod } = require('./fsNewMod');
 const { registerFsCompletion } = require('./fsCompletion');
+const { packMod, openModsFolder } = require('./fsPack');
+const { registerFsLog } = require('./fsLog');
 
 /**
  * Chamado quando a extensão é ativada.
@@ -19,6 +21,9 @@ function activate(context) {
   // Autocompletar dos XMLs de Farming Simulator
   registerFsCompletion(context);
 
+  // Log do jogo na aba Problemas (ianModding.openGameLog é registrado aqui)
+  registerFsLog(context);
+
   // Barra de status
   context.subscriptions.push(createStatusBarItem());
 
@@ -29,7 +34,9 @@ function activate(context) {
     vscode.commands.registerCommand('ianModding.openLink', openLink),
     vscode.commands.registerCommand('ianModding.openMenu', openMenu),
     vscode.commands.registerCommand('ianModding.selectTheme', selectTheme),
-    vscode.commands.registerCommand('ianModding.newFsMod', newFsMod)
+    vscode.commands.registerCommand('ianModding.newFsMod', newFsMod),
+    vscode.commands.registerCommand('ianModding.packMod', packMod),
+    vscode.commands.registerCommand('ianModding.openModsFolder', openModsFolder)
   );
 }
 
@@ -68,6 +75,9 @@ async function openMenu() {
   const items = [
     { label: '$(symbol-color) Copiar cor da marca', run: copyBrandColor },
     { label: '$(new-folder) Novo mod FS', run: () => newFsMod() },
+    { label: '$(package) Empacotar mod (.zip)', run: () => packMod() },
+    { label: '$(output) Abrir log do jogo', run: () => vscode.commands.executeCommand('ianModding.openGameLog') },
+    { label: '$(folder-opened) Abrir pasta mods', run: openModsFolder },
     { label: '$(color-mode) Trocar tema Ian Modding', run: selectTheme },
     { label: '', kind: vscode.QuickPickItemKind.Separator },
     ...LINKS.map((l) => ({ label: `$(${l.icon}) ${l.label}`, description: l.url, run: () => openLink(l.url) }))

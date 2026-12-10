@@ -10,6 +10,11 @@ src/statusBar.js     botão da barra de status
 src/fsNewMod.js      comando Novo mod FS
 src/fsSchema.js      estrutura dos XMLs de FS (adicione tags aqui)
 src/fsCompletion.js  autocompletar dos XMLs de FS
+src/fsGame.js        acha a pasta do jogo (log.txt, game.xml, mods)
+src/fsPack.js        comando Empacotar mod (.zip)
+src/zip.js           gerador de zip sem dependências
+src/fsLog.js         acompanha o log.txt e manda os erros para a aba Problemas
+src/fsLogParse.js    lê o log.txt (puro, dá para testar com node)
 themes/              temas de cor
 icons/               tema de ícones (gerado por scripts/build-icons.js)
 snippets/            snippets
