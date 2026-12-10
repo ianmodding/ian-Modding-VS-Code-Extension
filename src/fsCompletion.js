@@ -421,4 +421,4 @@ function registerFsCompletion(context) {
   registerEnterIndent(context);
 }
 
-module.exports = { registerFsCompletion, getContext, resolve };
+module.exports = { registerFsCompletion, getContext, resolve, findModRoot };

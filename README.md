@@ -27,6 +27,17 @@ Algumas sugestões leem os arquivos do seu mod:
 
 Se a lista não abrir sozinha, aperte `Ctrl+Espaço`.
 
+## Passar o mouse e Ctrl+clique
+
+| Em cima de | Passar o mouse | Ctrl+clique |
+|---|---|---|
+| uma tag ou atributo | o que é, onde está e o que aceita | |
+| `$l10n_nome` | as traduções (e os idiomas que faltam) | vai até a tradução |
+| um nó (`startNode="porta"`) | o caminho no i3d, ou aviso se não estiver mapeado | vai até o `<i3dMapping>` |
+| um arquivo (`i3d/galpao.i3d`) | se existe na pasta do mod | abre o arquivo |
+
+As traduções são lidas do `<l10n>` do modDesc e dos arquivos de `filenamePrefix` (`translations/translation_br.xml`…).
+
 ## Criar um mod novo
 
 `Ctrl+Shift+P` → **Ian Modding: Novo mod FS** (ou clique com o botão direito numa pasta). A extensão pergunta o nome, o autor, o preço e a categoria, e cria a pasta pronta:

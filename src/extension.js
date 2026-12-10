@@ -3,6 +3,7 @@ const { IanModdingTreeProvider } = require('./panel');
 const { createStatusBarItem } = require('./statusBar');
 const { newFsMod } = require('./fsNewMod');
 const { registerFsCompletion } = require('./fsCompletion');
+const { registerFsHover } = require('./fsHover');
 const { packMod, openModsFolder } = require('./fsPack');
 const { registerFsLog } = require('./fsLog');
 
@@ -19,6 +20,9 @@ function activate(context) {
 
   // Autocompletar dos XMLs de Farming Simulator
   registerFsCompletion(context);
+
+  // Explicação ao passar o mouse e Ctrl+clique
+  registerFsHover(context);
 
   // Log do jogo na aba Problemas (ianModding.openGameLog é registrado aqui)
   registerFsLog(context);
