@@ -8,7 +8,7 @@ const OUT_DIR = path.join(__dirname, '..', 'icons');
 const SVG_DIR = path.join(OUT_DIR, 'svg');
 
 const BLACK = '#10140E';
-const GREEN = '#B8F900';
+const GREEN = '#A3CC52';
 const GREEN_MID = '#7FA800';
 const GREEN_DARK = '#6F9A00';
 const GRAY = '#8E958B';

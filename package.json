@@ -2,10 +2,10 @@
   "name": "ian-modding",
   "displayName": "Ian Modding",
   "description": "Temas, ícones, snippets e ferramentas oficiais do Ian Modding para o VS Code.",
-  "version": "0.0.3",
+  "version": "0.0.5",
   "publisher": "ianmodding",
   "license": "MIT",
-  "homepage": "https://ianmodding.vercel.app/",
+  "homepage": "https://ianmodding.com/",
   "repository": {
     "type": "git",
     "url": "https://github.com/ianmodding/ian-Modding-VS-Code-Extension.git"

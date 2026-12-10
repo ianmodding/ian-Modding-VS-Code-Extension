@@ -398,11 +398,27 @@ function registerAutoClose(context) {
   );
 }
 
+/** Enter entre <tag> e </tag> abre uma linha no meio, com recuo (como no HTML). */
+function registerEnterIndent(context) {
+  context.subscriptions.push(
+    vscode.languages.setLanguageConfiguration('xml', {
+      onEnterRules: [
+        {
+          beforeText: /<([A-Za-z_][\w.:-]*)(?:\s(?:[^<>"']|"[^"]*"|'[^']*')*)?>\s*$/,
+          afterText: /^\s*<\/([A-Za-z_][\w.:-]*)\s*>/,
+          action: { indentAction: vscode.IndentAction.IndentOutdent }
+        }
+      ]
+    })
+  );
+}
+
 function registerFsCompletion(context) {
   context.subscriptions.push(
     vscode.languages.registerCompletionItemProvider({ language: 'xml' }, new FsCompletionProvider(), '<', ' ', '"', '/')
   );
   registerAutoClose(context);
+  registerEnterIndent(context);
 }
 
 module.exports = { registerFsCompletion, getContext, resolve };

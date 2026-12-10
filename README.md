@@ -4,12 +4,14 @@ Temas, ícones e ferramentas para quem faz mods de **Farming Simulator** no VS C
 
 ## Autocompletar nos XMLs de Farming Simulator
 
+![Tag fechando sozinha e os 4 idiomas de uma vez](docs/images/auto-close.gif)
+
 Funciona no `modDesc.xml` (de mod e de mapa), no XML de placeable e nos arquivos de mapa `farmlands.xml` e `placeables.xml`. A extensão sabe em que parte do arquivo você está e sugere só o que cabe ali:
 
 - Dentro de `<title>`, `<name>` ou `<description>`: os idiomas (`en`, `de`, `fr`, `br`…). A opção **en/de/fr/br** coloca os quatro de uma vez.
 - Dentro de `<animatedObjects>`: `<animatedObject>`, e depois `animation`, `controls`, `sounds`…
 - Dentro de uma tag: os atributos que faltam e os valores possíveis (`true`/`false`, `asphalt`, `medImp`…).
-- Ao digitar `>`, a tag fecha sozinha.
+- Ao digitar `>`, a tag fecha sozinha. O Enter entre `<tag>` e `</tag>` abre uma linha no meio, já com recuo.
 
 Algumas sugestões leem os arquivos do seu mod:
 
@@ -73,4 +75,4 @@ Em **Configurações → Ian Modding**:
 - YouTube: https://www.youtube.com/@ianmodding
 - Instagram: https://www.instagram.com/ian_modding
 - GitHub: https://github.com/ianmodding
-- Site: https://ianmodding.vercel.app/
+- Site: https://ianmodding.com/

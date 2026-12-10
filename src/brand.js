@@ -14,7 +14,7 @@ const LINKS = [
   { label: 'YouTube', url: 'https://www.youtube.com/@ianmodding', icon: 'device-camera-video' },
   { label: 'Instagram', url: 'https://www.instagram.com/ian_modding', icon: 'heart' },
   { label: 'GitHub', url: 'https://github.com/ianmodding', icon: 'github' },
-  { label: 'Site', url: 'https://ianmodding.vercel.app/', icon: 'globe' }
+  { label: 'Site', url: 'https://ianmodding.com/', icon: 'globe' }
 ];
 
 module.exports = { BRAND_COLORS, LINKS };
