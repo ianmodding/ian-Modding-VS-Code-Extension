@@ -40,6 +40,21 @@ Os XMLs do mod são conferidos a cada tecla, e os problemas ficam grifados e apa
 
 Os idiomas exigidos são `en` e `br`; mude em `ianModding.fs.requiredLanguages`.
 
+### Ações rápidas
+
+Clique na 💡 (ou `Ctrl+.`) em cima do erro e a extensão corrige:
+
+| Problema | Ação |
+|---|---|
+| nó com nome errado | trocar para o nome certo |
+| nó sem mapping | criar o `<i3dMapping>` (e o bloco `<i3dMappings>`, se não existir) |
+| `<i3dMapping>` repetido | apagar o repetido |
+| arquivo não encontrado | trocar pelo arquivo parecido, ou escolher um da pasta do mod |
+| `$l10n_` com nome errado | trocar para o nome certo |
+| `$l10n_` sem tradução | criar a tradução no modDesc ou nos arquivos de tradução |
+| idioma faltando | adicionar `<br>`, `<en>`… já com o texto do outro idioma para traduzir |
+| tag faltando no modDesc | adicionar no lugar certo |
+
 ## Passar o mouse e Ctrl+clique
 
 | Em cima de | Passar o mouse | Ctrl+clique |

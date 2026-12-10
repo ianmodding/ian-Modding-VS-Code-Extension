@@ -5,6 +5,7 @@ const { newFsMod } = require('./fsNewMod');
 const { registerFsCompletion } = require('./fsCompletion');
 const { registerFsHover } = require('./fsHover');
 const { registerFsValidate } = require('./fsValidate');
+const { registerFsQuickFix } = require('./fsQuickFix');
 const { packMod, openModsFolder } = require('./fsPack');
 const { registerFsLog } = require('./fsLog');
 
@@ -27,6 +28,9 @@ function activate(context) {
 
   // Erros nos XMLs enquanto você digita
   registerFsValidate(context);
+
+  // Ações rápidas (Ctrl+.) para esses erros
+  registerFsQuickFix(context);
 
   // Log do jogo na aba Problemas (ianModding.openGameLog é registrado aqui)
   registerFsLog(context);
