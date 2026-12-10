@@ -1,5 +1,4 @@
 const vscode = require('vscode');
-const { BRAND_COLORS, LINKS } = require('./brand');
 const { IanModdingTreeProvider } = require('./panel');
 const { createStatusBarItem } = require('./statusBar');
 const { newFsMod } = require('./fsNewMod');
@@ -29,32 +28,12 @@ function activate(context) {
 
   // Comandos
   context.subscriptions.push(
-    vscode.commands.registerCommand('ianModding.copyBrandColor', copyBrandColor),
-    vscode.commands.registerCommand('ianModding.copyColor', copyColor),
-    vscode.commands.registerCommand('ianModding.openLink', openLink),
     vscode.commands.registerCommand('ianModding.openMenu', openMenu),
     vscode.commands.registerCommand('ianModding.selectTheme', selectTheme),
     vscode.commands.registerCommand('ianModding.newFsMod', newFsMod),
     vscode.commands.registerCommand('ianModding.packMod', packMod),
     vscode.commands.registerCommand('ianModding.openModsFolder', openModsFolder)
   );
-}
-
-async function copyBrandColor() {
-  const picked = await vscode.window.showQuickPick(
-    BRAND_COLORS.map((c) => ({ label: c.label, description: c.hex, detail: c.detail, hex: c.hex })),
-    { placeHolder: 'Escolha uma cor da marca para copiar' }
-  );
-  if (picked) await copyColor(picked.hex, picked.label);
-}
-
-async function copyColor(hex, label) {
-  await vscode.env.clipboard.writeText(hex);
-  vscode.window.showInformationMessage(`${label ?? 'Cor'} (${hex}) copiado!`);
-}
-
-function openLink(url) {
-  return vscode.env.openExternal(vscode.Uri.parse(url));
 }
 
 async function selectTheme() {
@@ -73,14 +52,11 @@ async function selectTheme() {
 
 async function openMenu() {
   const items = [
-    { label: '$(symbol-color) Copiar cor da marca', run: copyBrandColor },
     { label: '$(new-folder) Novo mod FS', run: () => newFsMod() },
     { label: '$(package) Empacotar mod (.zip)', run: () => packMod() },
     { label: '$(output) Abrir log do jogo', run: () => vscode.commands.executeCommand('ianModding.openGameLog') },
     { label: '$(folder-opened) Abrir pasta mods', run: openModsFolder },
-    { label: '$(color-mode) Trocar tema Ian Modding', run: selectTheme },
-    { label: '', kind: vscode.QuickPickItemKind.Separator },
-    ...LINKS.map((l) => ({ label: `$(${l.icon}) ${l.label}`, description: l.url, run: () => openLink(l.url) }))
+    { label: '$(color-mode) Trocar tema Ian Modding', run: selectTheme }
   ];
   const picked = await vscode.window.showQuickPick(items, { placeHolder: 'Ian Modding' });
   if (picked && picked.run) await picked.run();

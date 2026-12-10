@@ -4,7 +4,6 @@
 
 ```
 src/extension.js     ponto de entrada: registra tudo
-src/brand.js         paleta e links
 src/panel.js         painel lateral
 src/statusBar.js     botão da barra de status
 src/fsNewMod.js      comando Novo mod FS

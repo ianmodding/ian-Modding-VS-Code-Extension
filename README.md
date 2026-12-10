@@ -68,7 +68,7 @@ Em qualquer linguagem: `imheader` (cabeçalho "Feito por Ian Modding"), `imtodo`
 
 ## Painel lateral
 
-Clique no ícone **iM** na barra da esquerda para os links do canal, as ferramentas de Farming Simulator (novo mod, empacotar, log, pasta mods), as cores da marca (clique para copiar) e os atalhos da extensão. O mesmo menu abre pelo botão **Ian Modding** na barra de status.
+Clique no ícone **iM** na barra da esquerda para as ferramentas de Farming Simulator (novo mod, empacotar, log, pasta mods) e os atalhos de tema e ícones. O mesmo menu abre pelo botão **Ian Modding** na barra de status.
 
 ## Configurações
 

@@ -117,12 +117,6 @@
         "icon": "$(folder-opened)"
       },
       {
-        "command": "ianModding.copyBrandColor",
-        "title": "Copiar cor da marca",
-        "category": "Ian Modding",
-        "icon": "$(symbol-color)"
-      },
-      {
         "command": "ianModding.selectTheme",
         "title": "Trocar tema",
         "category": "Ian Modding",
@@ -132,29 +126,9 @@
         "command": "ianModding.openMenu",
         "title": "Abrir menu",
         "category": "Ian Modding"
-      },
-      {
-        "command": "ianModding.copyColor",
-        "title": "Copiar cor",
-        "category": "Ian Modding"
-      },
-      {
-        "command": "ianModding.openLink",
-        "title": "Abrir link",
-        "category": "Ian Modding"
       }
     ],
     "menus": {
-      "commandPalette": [
-        {
-          "command": "ianModding.copyColor",
-          "when": "false"
-        },
-        {
-          "command": "ianModding.openLink",
-          "when": "false"
-        }
-      ],
       "view/title": [
         {
           "command": "ianModding.newFsMod",
@@ -168,11 +142,6 @@
         },
         {
           "command": "ianModding.openGameLog",
-          "when": "view == ianModding.panel",
-          "group": "navigation"
-        },
-        {
-          "command": "ianModding.copyBrandColor",
           "when": "view == ianModding.panel",
           "group": "navigation"
         },

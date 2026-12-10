@@ -1,7 +1,6 @@
 const vscode = require('vscode');
-const { BRAND_COLORS, LINKS } = require('./brand');
 
-// Painel lateral do Ian Modding: links, paleta e atalhos.
+// Painel lateral do Ian Modding: ferramentas de Farming Simulator e atalhos.
 class IanModdingTreeProvider {
   getTreeItem(element) {
     return element;
@@ -11,8 +10,6 @@ class IanModdingTreeProvider {
     if (!element) {
       return [
         section('Farming Simulator', 'tools', 'fs'),
-        section('Links', 'link', 'links'),
-        section('Paleta da marca', 'symbol-color', 'colors'),
         section('Atalhos', 'zap', 'actions')
       ];
     }
@@ -25,14 +22,6 @@ class IanModdingTreeProvider {
           leaf('Abrir log do jogo', 'output', { command: 'ianModding.openGameLog', title: 'Abrir log do jogo' }, undefined, 'log.txt do Farming Simulator 25'),
           leaf('Abrir pasta mods', 'folder-opened', { command: 'ianModding.openModsFolder', title: 'Abrir pasta mods' })
         ];
-      case 'links':
-        return LINKS.map((l) =>
-          leaf(l.label, l.icon, { command: 'ianModding.openLink', title: 'Abrir', arguments: [l.url] }, l.url)
-        );
-      case 'colors':
-        return BRAND_COLORS.map((c) =>
-          leaf(c.label, 'circle-filled', { command: 'ianModding.copyColor', title: 'Copiar', arguments: [c.hex, c.label] }, c.hex, c.detail)
-        );
       case 'actions':
         return [
           leaf('Trocar tema', 'color-mode', { command: 'ianModding.selectTheme', title: 'Trocar tema' }),
